@@ -38,8 +38,6 @@ Keyboard (WASD Mode + Mouse):
 
 > Move Mouse – Pitch / Roll  left/right and up /down of screen + also left click for Q, right click for E
 
-> Spacebar – Airbrake (if wanted)
-
 > Barrel roll: double tap A / D
 
 >Hold R (restarts)
@@ -141,7 +139,27 @@ Open the app as normal!
 
 <img width="1511" height="757" alt="Screenshot 2026-10-23 at 7 04 03 AM" src="https://github.com/user-attachments/assets/719e764d-12b7-4319-a614-240086d639b0" />
 
-## Known Issues / things to look out for
+---
+
+## Copyright / Licensing
+Copyright © 2026 Team Aphelion. All rights reserved.
+
+I understand that this is an open repo! Feel free to **fork** the project and build your own version. 
+
+**The one rule:** If you use my code or assets to make a public version of the game, you **must** include visible credit to me in the game itself. 
+**Do's and donts:**
+* **Do:** Add a "Credits" screen, a mention on the start menu, or a footer link.
+* **Don't:** Only put the credit in a hidden code comment or a README file.
+
+*(Note: The art and music are original assets and are not free to use in commercial projects without permission.)*
+
+---
+
+## Known Issues
+- none atm i dont think
+
+
+## Road map
 - **New Gamemode** (Patch 6)
 - **Staff Ghosts** (Patch 6)
 - **3rd Person** (Patch 6)
