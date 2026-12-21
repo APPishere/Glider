@@ -606,7 +606,51 @@ function hasAllChristmasPresents() {
 function isMobileDevice() {
   const coarse = window.matchMedia('(pointer: coarse)').matches;
   const mobileUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-  return coarse || mobileUA || window.innerWidth <= 950;
+  return coarse || mobileUA || Math.max(window.innerWidth, window.innerHeight) <= 950;
+}
+
+function isForceRotatedLandscape() {
+  return isMobileDevice() && window.innerHeight > window.innerWidth;
+}
+
+function getViewportWidth() {
+  return isForceRotatedLandscape() ? window.innerHeight : window.innerWidth;
+}
+
+function getViewportHeight() {
+  return isForceRotatedLandscape() ? window.innerWidth : window.innerHeight;
+}
+
+function getRotatedCoords(clientX, clientY) {
+  if (isForceRotatedLandscape()) {
+    return { x: clientY, y: window.innerWidth - clientX };
+  }
+  return { x: clientX, y: clientY };
+}
+
+let thirdPersonCam = localStorage.getItem('glider_third_person_cam') === 'true';
+let showMobileCamBtn = localStorage.getItem('glider_show_mobile_cam_btn') !== 'false';
+
+function updateCamBtnToggleUI() {
+  document.querySelectorAll('.cam-btn-toggle-btn').forEach(btn => {
+    const val = btn.getAttribute('data-cam-btn') === 'on';
+    btn.classList.toggle('active', val === showMobileCamBtn);
+  });
+  const camBtn = document.getElementById('mobile-btn-cam');
+  if (camBtn) {
+    camBtn.classList.toggle('cam-active', thirdPersonCam);
+  }
+}
+
+function toggleThirdPersonCam() {
+  thirdPersonCam = !thirdPersonCam;
+  try {
+    localStorage.setItem('glider_third_person_cam', thirdPersonCam ? 'true' : 'false');
+  } catch (e) {}
+  updateCamBtnToggleUI();
+  if (typeof audio !== 'undefined' && audio.playBeep) {
+    audio.playBeep(thirdPersonCam ? 620 : 440, 'triangle', 0.08, 0.14);
+  }
 }
 
 
@@ -710,10 +754,17 @@ function calibrateGyro() {
 
 function updateGyroSteering() {
   if (!isMobileDevice() || mobileJoystickMode !== 'gyro') return;
-  const isReverse = (screen.orientation && (screen.orientation.angle === 270 || screen.orientation.angle === -90)) || window.orientation === -90 || window.orientation === 270;
-  const sign = isReverse ? -1 : 1;
-  let diffPitch = (gyroCurrentGamma - gyroCalGamma) * sign;
-  let diffRoll = (gyroCurrentBeta - gyroCalBeta) * sign;
+  let diffPitch = 0;
+  let diffRoll = 0;
+  if (isForceRotatedLandscape()) {
+    diffPitch = -(gyroCurrentBeta - gyroCalBeta);
+    diffRoll = (gyroCurrentGamma - gyroCalGamma);
+  } else {
+    const isReverse = (screen.orientation && (screen.orientation.angle === 270 || screen.orientation.angle === -90)) || window.orientation === -90 || window.orientation === 270;
+    const sign = isReverse ? -1 : 1;
+    diffPitch = (gyroCurrentGamma - gyroCalGamma) * sign;
+    diffRoll = (gyroCurrentBeta - gyroCalBeta) * sign;
+  }
 
   if (Math.abs(diffPitch) < 3.0) {
     diffPitch = 0;
@@ -737,11 +788,11 @@ function updateRudderVisuals() {
   const imgR = document.getElementById('mobile-img-yaw-r');
   if (!imgL || !imgR) return;
   if (!invertRudder) {
-    imgL.src = mobileYawLeft ? 'rudderleftclick.png' : 'rudderleft.png';
-    imgR.src = mobileYawRight ? 'rudderrightclick.png' : 'rudderRight.png';
+    imgL.src = mobileYawLeft ? 'assets/img/rudderleftclick.png' : 'assets/img/rudderleft.png';
+    imgR.src = mobileYawRight ? 'assets/img/rudderrightclick.png' : 'assets/img/rudderRight.png';
   } else {
-    imgL.src = mobileYawLeft ? 'rudderrightclick.png' : 'rudderRight.png';
-    imgR.src = mobileYawRight ? 'rudderleftclick.png' : 'rudderleft.png';
+    imgL.src = mobileYawLeft ? 'assets/img/rudderrightclick.png' : 'assets/img/rudderRight.png';
+    imgR.src = mobileYawRight ? 'assets/img/rudderleftclick.png' : 'assets/img/rudderleft.png';
   }
 }
 
@@ -785,6 +836,13 @@ function updateJoystickVisibility() {
     tactical.style.display = showTactical ? 'flex' : 'none';
   }
 
+  const camBtn = document.getElementById('mobile-btn-cam');
+  if (camBtn) {
+    const showCam = showMobileCamBtn && (isRepositionMode || gameState === 'RACING' || gameState === 'RUNUP');
+    camBtn.style.display = showCam ? 'flex' : 'none';
+    camBtn.classList.toggle('cam-active', thirdPersonCam);
+  }
+
   if (brake) {
     brake.classList.add('rect-mode');
   }
@@ -813,9 +871,10 @@ function applyMobileButtonPositions() {
     saved = JSON.parse(localStorage.getItem('glider_mobile_button_positions'));
   } catch (e) {}
 
-  const w = window.innerWidth;
-  const h = window.innerHeight;
+  const w = getViewportWidth();
+  const h = getViewportHeight();
   const clamp = (val, min, max) => Math.max(min, Math.min(max, val));
+  const camBtn = document.getElementById('mobile-btn-cam');
 
   if (saved) {
     if (saved.yawL && saved.yawL.size > 20) {
@@ -894,6 +953,20 @@ function applyMobileButtonPositions() {
         tactical.style.bottom = 'auto';
       }
 
+      if (camBtn) {
+        if (saved.camBtn && saved.camBtn.size > 20) {
+          camBtn.style.width = saved.camBtn.size + 'px';
+          camBtn.style.height = saved.camBtn.size + 'px';
+          camBtn.style.left = clamp(saved.camBtn.xRatio * w, 10, w - (camBtn.offsetWidth || 48)) + 'px';
+          camBtn.style.top = clamp(saved.camBtn.yRatio * h, 10, h - (camBtn.offsetHeight || 48)) + 'px';
+        } else {
+          camBtn.style.left = clamp(w - 182, 10, w - 168) + 'px';
+          camBtn.style.top = clamp(h - 178, 10, h - 164) + 'px';
+        }
+        camBtn.style.right = 'auto';
+        camBtn.style.bottom = 'auto';
+      }
+
       if (stick) {
         if (saved.stick && saved.stick.size > 20 && saved.stick.yRatio > 0.05) {
           stick.style.left = clamp(saved.stick.xRatio * w, 10, w - (stick.offsetWidth || 114)) + 'px';
@@ -959,6 +1032,15 @@ function applyMobileButtonPositions() {
     tactical.style.bottom = 'auto';
   }
 
+  if (camBtn) {
+    camBtn.style.width = '48px';
+    camBtn.style.height = '48px';
+    camBtn.style.left = clamp(w - 182, 10, w - 168) + 'px';
+    camBtn.style.top = clamp(h - 178, 10, h - 164) + 'px';
+    camBtn.style.right = 'auto';
+    camBtn.style.bottom = 'auto';
+  }
+
   if (stick) {
     stick.style.width = '114px';
     stick.style.height = '114px';
@@ -986,10 +1068,11 @@ function saveMobileButtonPositions() {
   const stick = document.getElementById('mobile-joystick');
   const dpad = document.getElementById('mobile-dpad');
   const tactical = document.getElementById('mobile-btn-tactical');
+  const camBtn = document.getElementById('mobile-btn-cam');
   if (!yawL || !yawR || !brake) return;
 
-  const w = window.innerWidth;
-  const h = window.innerHeight;
+  const w = getViewportWidth();
+  const h = getViewportHeight();
 
   let saved = {};
   try {
@@ -1012,6 +1095,9 @@ function saveMobileButtonPositions() {
   }
   if (tactical && tactical.offsetWidth > 20) {
     data.tactical = { xRatio: tactical.offsetLeft / w, yRatio: tactical.offsetTop / h, size: tactical.offsetWidth };
+  }
+  if (camBtn && camBtn.offsetWidth > 20) {
+    data.camBtn = { xRatio: camBtn.offsetLeft / w, yRatio: camBtn.offsetTop / h, size: camBtn.offsetWidth };
   }
   if (stick && stick.offsetWidth > 20 && stick.style.display !== 'none') {
     data.stick = { xRatio: stick.offsetLeft / w, yRatio: stick.offsetTop / h, size: stick.offsetWidth };
@@ -1043,6 +1129,8 @@ function resetMobileButtonPositions() {
   if (stick) { stick.style.width = ''; stick.style.height = ''; }
   if (dpad) { dpad.style.width = ''; dpad.style.height = ''; }
   if (tactical) { tactical.style.width = ''; tactical.style.height = ''; }
+  const camBtn = document.getElementById('mobile-btn-cam');
+  if (camBtn) { camBtn.style.width = ''; camBtn.style.height = ''; }
   applyMobileButtonPositions();
 }
 
@@ -1065,12 +1153,17 @@ function openMobileRepositionEditor() {
   const dpad = document.getElementById('mobile-dpad');
   const tactical = document.getElementById('mobile-btn-tactical');
 
+  const camBtn = document.getElementById('mobile-btn-cam');
   [yawL, yawR, brake, roll, tactical].forEach(btn => {
     if (btn) {
       btn.style.display = 'flex';
       btn.classList.add('reposition-mode');
     }
   });
+  if (camBtn && showMobileCamBtn) {
+    camBtn.style.display = 'flex';
+    camBtn.classList.add('reposition-mode');
+  }
   if (stick && (mobileJoystickMode === 'analog' || mobileJoystickMode === 'visible')) {
     stick.style.display = 'flex';
     stick.classList.add('reposition-mode');
@@ -1099,7 +1192,8 @@ function closeMobileRepositionEditor(save) {
   const dpad = document.getElementById('mobile-dpad');
   const tactical = document.getElementById('mobile-btn-tactical');
 
-  [yawL, yawR, brake, roll, stick, dpad, tactical].forEach(btn => {
+  const camBtn = document.getElementById('mobile-btn-cam');
+  [yawL, yawR, brake, roll, stick, dpad, tactical, camBtn].forEach(btn => {
     if (btn) {
       btn.classList.remove('reposition-mode');
     }
@@ -1116,6 +1210,9 @@ function closeMobileRepositionEditor(save) {
 
   if (tactical && (!multiplayerActive || (gameState !== 'RACING' && gameState !== 'RUNUP' && (typeof mpIsSpectating === 'undefined' || !mpIsSpectating)))) {
     tactical.style.display = 'none';
+  }
+  if (camBtn && (!showMobileCamBtn || (gameState !== 'RACING' && gameState !== 'RUNUP'))) {
+    camBtn.style.display = 'none';
   }
 
   const settingsOverlay = document.getElementById('settings-overlay');
@@ -1134,8 +1231,9 @@ function setupDraggableButton(btn) {
     e.preventDefault();
     e.stopPropagation();
     isDragging = true;
-    startX = e.clientX;
-    startY = e.clientY;
+    const pt = getRotatedCoords(e.clientX, e.clientY);
+    startX = pt.x;
+    startY = pt.y;
     initLeft = btn.offsetLeft;
     initTop = btn.offsetTop;
     btn.setPointerCapture(e.pointerId);
@@ -1145,10 +1243,11 @@ function setupDraggableButton(btn) {
     if (!isRepositionMode || !isDragging) return;
     e.preventDefault();
     e.stopPropagation();
-    const dx = e.clientX - startX;
-    const dy = e.clientY - startY;
-    const w = window.innerWidth;
-    const h = window.innerHeight;
+    const pt = getRotatedCoords(e.clientX, e.clientY);
+    const dx = pt.x - startX;
+    const dy = pt.y - startY;
+    const w = getViewportWidth();
+    const h = getViewportHeight();
     const newL = Math.max(10, Math.min(w - btn.offsetWidth - 10, initLeft + dx));
     const newT = Math.max(10, Math.min(h - btn.offsetHeight - 10, initTop + dy));
     btn.style.left = newL + 'px';
@@ -1182,8 +1281,9 @@ function setupResizableButton(btn) {
     e.preventDefault();
     e.stopPropagation();
     isResizing = true;
-    startX = e.clientX;
-    startY = e.clientY;
+    const pt = getRotatedCoords(e.clientX, e.clientY);
+    startX = pt.x;
+    startY = pt.y;
     startW = btn.offsetWidth;
     startH = btn.offsetHeight;
     handle.setPointerCapture(e.pointerId);
@@ -1193,13 +1293,14 @@ function setupResizableButton(btn) {
     if (!isResizing || !isRepositionMode) return;
     e.preventDefault();
     e.stopPropagation();
+    const pt = getRotatedCoords(e.clientX, e.clientY);
     if (btn.id === 'mobile-btn-brake') {
-      const newW = Math.max(54, Math.min(220, startW + (e.clientX - startX)));
-      const newH = Math.max(48, Math.min(180, startH + (e.clientY - startY)));
+      const newW = Math.max(54, Math.min(220, startW + (pt.x - startX)));
+      const newH = Math.max(48, Math.min(180, startH + (pt.y - startY)));
       btn.style.width = newW + 'px';
       btn.style.height = newH + 'px';
     } else {
-      const delta = Math.max(e.clientX - startX, e.clientY - startY);
+      const delta = Math.max(pt.x - startX, pt.y - startY);
       const newSize = Math.max(48, Math.min(160, startW + delta));
       btn.style.width = newSize + 'px';
       btn.style.height = newSize + 'px';
@@ -1278,10 +1379,10 @@ function setupJoystick() {
     e.preventDefault();
     e.stopPropagation();
     const rect = stick.getBoundingClientRect();
-    const cx = rect.left + rect.width / 2;
-    const cy = rect.top + rect.height / 2;
-    const dx = e.clientX - cx;
-    const dy = e.clientY - cy;
+    const center = getRotatedCoords(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    const pt = getRotatedCoords(e.clientX, e.clientY);
+    const dx = pt.x - center.x;
+    const dy = pt.y - center.y;
     const maxR = (stick.offsetWidth || 104) * 0.28;
     const dist = Math.hypot(dx, dy);
     let clampedX = dx;
@@ -1331,14 +1432,14 @@ function setupDpad() {
   let lastDpadDir = null;
 
   const dpadTable = [
-    { roll: 1, pitch: 0, img: 'dpadright.png' },
-    { roll: 1, pitch: 1, img: 'dpaddownright.png' },
-    { roll: 0, pitch: 1, img: 'dpaddown.png' },
-    { roll: -1, pitch: 1, img: 'dpaddownleft.png' },
-    { roll: -1, pitch: 0, img: 'dpadleft.png' },
-    { roll: -1, pitch: -1, img: 'dpadupleft.png' },
-    { roll: 0, pitch: -1, img: 'Dpadup.png' },
-    { roll: 1, pitch: -1, img: 'dpadupright.png' }
+    { roll: 1, pitch: 0, img: 'assets/img/dpadright.png' },
+    { roll: 1, pitch: 1, img: 'assets/img/dpaddownright.png' },
+    { roll: 0, pitch: 1, img: 'assets/img/dpaddown.png' },
+    { roll: -1, pitch: 1, img: 'assets/img/dpaddownleft.png' },
+    { roll: -1, pitch: 0, img: 'assets/img/dpadleft.png' },
+    { roll: -1, pitch: -1, img: 'assets/img/dpadupleft.png' },
+    { roll: 0, pitch: -1, img: 'assets/img/Dpadup.png' },
+    { roll: 1, pitch: -1, img: 'assets/img/dpadupright.png' }
   ];
 
   const handlePointer = (e) => {
@@ -1346,14 +1447,14 @@ function setupDpad() {
     e.preventDefault();
     e.stopPropagation();
     const rect = dpad.getBoundingClientRect();
-    const cx = rect.left + rect.width / 2;
-    const cy = rect.top + rect.height / 2;
-    const dx = e.clientX - cx;
-    const dy = e.clientY - cy;
+    const center = getRotatedCoords(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    const pt = getRotatedCoords(e.clientX, e.clientY);
+    const dx = pt.x - center.x;
+    const dy = pt.y - center.y;
     const dist = Math.hypot(dx, dy);
 
     if (dist < rect.width * 0.12) {
-      dpadImg.src = 'D-pad.png';
+      dpadImg.src = 'assets/img/D-pad.png';
       mobileRollInput = 0;
       mobilePitchInput = 0;
       lastDpadDir = null;
@@ -1391,7 +1492,7 @@ function setupDpad() {
     if (e.pointerId !== pointerId) return;
     pointerId = null;
     lastDpadDir = null;
-    dpadImg.src = 'D-pad.png';
+    dpadImg.src = 'assets/img/D-pad.png';
     mobileRollInput = 0;
     mobilePitchInput = 0;
     try { dpad.releasePointerCapture(e.pointerId); } catch (err) {}
@@ -1415,8 +1516,10 @@ function setupMobileControls() {
   setupDraggableButton(yawL);
   setupDraggableButton(yawR);
   setupDraggableButton(brake);
+  const camBtn = document.getElementById('mobile-btn-cam');
   if (roll) setupDraggableButton(roll);
   if (tactical) setupDraggableButton(tactical);
+  if (camBtn) setupDraggableButton(camBtn);
   if (stick) setupDraggableButton(stick);
   if (dpad) setupDraggableButton(dpad);
 
@@ -1425,6 +1528,7 @@ function setupMobileControls() {
   setupResizableButton(brake);
   if (roll) setupResizableButton(roll);
   if (tactical) setupResizableButton(tactical);
+  if (camBtn) setupResizableButton(camBtn);
   if (stick) setupResizableButton(stick);
   if (dpad) setupResizableButton(dpad);
 
@@ -1470,6 +1574,16 @@ function setupMobileControls() {
       e.stopPropagation();
       if (typeof audio !== 'undefined' && audio.init) audio.init();
       if (typeof toggleMatchOverview === 'function') toggleMatchOverview();
+    });
+  }
+
+  if (camBtn) {
+    camBtn.addEventListener('pointerdown', (e) => {
+      if (isRepositionMode) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (typeof audio !== 'undefined' && audio.init) audio.init();
+      toggleThirdPersonCam();
     });
   }
 
@@ -1545,7 +1659,7 @@ function setupMobileControls() {
     }
     const dx = latest.currX - latest.startX;
     const dy = latest.currY - latest.startY;
-    const dragRange = Math.min(window.innerWidth, window.innerHeight) * 0.18;
+    const dragRange = Math.min(getViewportWidth(), getViewportHeight()) * 0.18;
     mobileRollInput = THREE.MathUtils.clamp(dx / dragRange, -1, 1);
     mobilePitchInput = THREE.MathUtils.clamp(dy / dragRange, -1, 1);
     if (mobileJoystickMode === 'invisible') {
@@ -1569,11 +1683,12 @@ function setupMobileControls() {
       if (t.target && t.target.closest && t.target.closest('.mobile-ctrl-btn, #mobile-reposition-overlay')) {
         continue;
       }
+      const pt = getRotatedCoords(t.clientX, t.clientY);
       activeSteeringTouches.set(t.identifier, {
-        startX: t.clientX,
-        startY: t.clientY,
-        currX: t.clientX,
-        currY: t.clientY
+        startX: pt.x,
+        startY: pt.y,
+        currX: pt.x,
+        currY: pt.y
       });
     }
     updateSteeringFromTouches();
@@ -1585,9 +1700,10 @@ function setupMobileControls() {
     for (let i = 0; i < e.changedTouches.length; i++) {
       const t = e.changedTouches[i];
       if (activeSteeringTouches.has(t.identifier)) {
+        const pt = getRotatedCoords(t.clientX, t.clientY);
         const item = activeSteeringTouches.get(t.identifier);
-        item.currX = t.clientX;
-        item.currY = t.clientY;
+        item.currX = pt.x;
+        item.currY = pt.y;
         handled = true;
       }
     }
@@ -1623,7 +1739,8 @@ const defaultKeybinds = {
   yawLeft: ['KeyQ', 'Period'],
   yawRight: ['KeyE', 'Slash'],
   barrelRoll: ['KeyF', 'KeyB'],
-  airbrake: ['Space', 'KeyL']
+  airbrake: ['Space', 'KeyL'],
+  toggleCamera: ['KeyV', 'KeyP']
 };
 let keybinds = null;
 try {
@@ -1672,7 +1789,8 @@ const ACTION_LABELS = {
   yawLeft: 'RUDDER YAW LEFT',
   yawRight: 'RUDDER YAW RIGHT',
   barrelRoll: 'BARREL ROLL',
-  airbrake: 'AIRBRAKE'
+  airbrake: 'AIRBRAKE',
+  toggleCamera: 'CAMERA VIEW (1ST / 3RD)'
 };
 
 let activeRebindAction = null;
@@ -2519,7 +2637,8 @@ const STAT_KEY_PREFIXES = [
   'glider_timetrial_runs_count',
   'gp_stars_', 'gp_best_pos_', 'gp_best_pts_',  
   'glider_achieve_apex', 'glider_achieve_tv', 'glider_hud_theme',
-  'glider_achieve_devtools', 'glider_profile_'
+  'glider_achieve_devtools', 'glider_profile_',
+  'staff_beat_', 'expert_beat_'
 ];
 
 const AphelionEncoder = (() => {
@@ -2982,7 +3101,7 @@ playBirdStrike() {
 
 const audio = new SoundEngine();
 
-const bgStartup = new Audio('startup.mp3');
+const bgStartup = new Audio('assets/audio/startup.mp3');
 bgStartup.loop = true;
 bgStartup.volume = parseFloat(localStorage.getItem('glider_music_volume') ?? 0.8);
 
@@ -3156,22 +3275,22 @@ const SOUNDTRACK_PACKS = {
     name: 'DEFAULT OST',
     pillText: 'DEFAULT OST',
     pillColor: 'var(--purple)',
-    discImage: 'musicdiscdefault.png',
+    discImage: 'assets/img/musicdiscdefault.png',
     tracks: {
-      menu: new GaplessAudio('Glider_Menu_Theme_v2.wav'),
-      shop: new GaplessAudio('elevatorshopmusic.wav'),
-      pause: new GaplessAudio('okayithinkthisisdone.mp3') 
+      menu: new GaplessAudio('assets/audio/Glider_Menu_Theme_v2.wav'),
+      shop: new GaplessAudio('assets/audio/elevatorshopmusic.wav'),
+      pause: new GaplessAudio('assets/audio/okayithinkthisisdone.mp3') 
     }
   },
   g64: {
     name: 'GLIDER 64 OST',
     pillText: 'GLIDER 64',
     pillColor: 'var(--red)',
-    discImage: 'musicdisc64.png',
+    discImage: 'assets/img/musicdisc64.png',
     tracks: {
-      menu: new GaplessAudio('glidermenutheme2.wav'),
-      shop: new GaplessAudio('escmusicglider2.mp3'),
-      pause: new GaplessAudio('shopmenumusic2.mp3') 
+      menu: new GaplessAudio('assets/audio/glidermenutheme2.wav'),
+      shop: new GaplessAudio('assets/audio/escmusicglider2.mp3'),
+      pause: new GaplessAudio('assets/audio/shopmenumusic2.mp3') 
     }
   }
 };
@@ -3189,30 +3308,30 @@ function getCurrentAudioTrack(contextKey) {
 }
 
 const INTERACT_SFX = [
-  'interact1.mp3',
-  'interact 2.mp3',
-  'interact 3.mp3',
-  'interact 4.mp3'
+  'assets/audio/interact1.mp3',
+  'assets/audio/interact 2.mp3',
+  'assets/audio/interact 3.mp3',
+  'assets/audio/interact 4.mp3'
 ];
 
 const INTERACT_SFX_64 = [
-  'jingle64.mp3',
-  'jingle64-2.mp3',
-  'jingle64-3.mp3',
-  'jingle64-4.mp3',
-  'jingle64-5.mp3',
-  'jingle64-6.mp3',
-  'jingle64-8.mp3'
+  'assets/audio/jingle64.mp3',
+  'assets/audio/jingle64-2.mp3',
+  'assets/audio/jingle64-3.mp3',
+  'assets/audio/jingle64-4.mp3',
+  'assets/audio/jingle64-5.mp3',
+  'assets/audio/jingle64-6.mp3',
+  'assets/audio/jingle64-8.mp3'
 ];
 
 let splashDismissed = false;
 
 const FINISH_RANK_JINGLES = {
-  1: 'first.mp3',
-  2: 'second.mp3',
-  3: 'third.mp3',
-  4: 'fourth.mp3',
-  5: 'fifth.mp3'
+  1: 'assets/audio/first.mp3',
+  2: 'assets/audio/second.mp3',
+  3: 'assets/audio/third.mp3',
+  4: 'assets/audio/fourth.mp3',
+  5: 'assets/audio/fifth.mp3'
 };
 let activeFinishJingle = null;
 
@@ -3228,7 +3347,7 @@ function stopRankFinishJingle() {
 
 function playRankFinishJingle(rank) {
   const safeRank = Math.min(5, Math.max(1, rank || 1));
-  const src = FINISH_RANK_JINGLES[safeRank] || 'first.mp3';
+  const src = FINISH_RANK_JINGLES[safeRank] || 'assets/audio/first.mp3';
   stopRankFinishJingle();
   activeFinishJingle = new Audio(src);
   activeFinishJingle.volume = sfxVolume;
@@ -3236,8 +3355,8 @@ function playRankFinishJingle(rank) {
 }
 
 const RESULTS_THEMES = {
-  win: new GaplessAudio('firstto4ththeme.mp3'),
-  lose: new GaplessAudio('5ththeme.mp3')
+  win: new GaplessAudio('assets/audio/firstto4ththeme.mp3'),
+  lose: new GaplessAudio('assets/audio/5ththeme.mp3')
 };
 
 function playResultsTheme(isFifthOrDnf = false) {
@@ -3253,9 +3372,9 @@ function playResultsTheme(isFifthOrDnf = false) {
 }
 
 const PURCHASE_JINGLES = [
-  'purchase_jingle.mp3',
-  'purchase_jingle2.mp3',
-  'purchase_jingle3.mp3'
+  'assets/audio/purchase_jingle.mp3',
+  'assets/audio/purchase_jingle2.mp3',
+  'assets/audio/purchase_jingle3.mp3'
 ];
 
 function playPurchaseJingle() {
@@ -3323,7 +3442,7 @@ function updateDiscVisuals(discKey) {
     };
   }
 
-  const fontSrc = (discKey === 'g64') ? 'gliderfonthting2.png' : 'gliderfontthing.png';
+  const fontSrc = (discKey === 'g64') ? 'assets/img/gliderfonthting2.png' : 'assets/img/gliderfontthing.png';
   document.querySelectorAll('img[src*="gliderfont"], #splash-main-title, .ss-main-logo, .dash-logo, .credits-logo-img').forEach(img => {
     img.src = fontSrc;
   });
@@ -4094,18 +4213,18 @@ function createPixelTexture(url) {
 }
 
 const speedometerImg = new Image();
-speedometerImg.src = 'speed.png';
+speedometerImg.src = 'assets/img/speed.png';
 
 const spriteTextures = {
-  back: createPixelTexture('16-bit_chaser_back.gif'),
-  top: createPixelTexture('16_bite_glider_top.png'),
-  left: createPixelTexture('16_bite_glider_left.png'),
-  right: createPixelTexture('16_bite_glider_right.png')
+  back: createPixelTexture('assets/img/16-bit_chaser_back.gif'),
+  top: createPixelTexture('assets/img/16_bite_glider_top.png'),
+  left: createPixelTexture('assets/img/16_bite_glider_left.png'),
+  right: createPixelTexture('assets/img/16_bite_glider_right.png')
 };
 
 const waypointTextures = {
-  blue: createPixelTexture('bluering.png'),
-  gray: createPixelTexture('grayring.png')
+  blue: createPixelTexture('assets/img/bluering.png'),
+  gray: createPixelTexture('assets/img/grayring.png')
 };
 
 const waypointMaterials = {
@@ -4136,7 +4255,7 @@ let lastBackGifFrameIdx = -1;
 
 if (typeof window !== 'undefined' && 'ImageDecoder' in window) {
   try {
-    fetch('16-bit_chaser_back.gif')
+    fetch('assets/img/16-bit_chaser_back.gif')
       .then(res => {
         if (!res.ok) throw new Error('Fetch failed');
         return res.arrayBuffer();
@@ -4308,7 +4427,7 @@ function triggerDevToolsUnlock() {
   impossibleDifficultyUnlocked = true;
   showUnlockedMessage();
   
-  const devUnlockSfx = new Audio('impossible_mode_unlock.mp3');
+  const devUnlockSfx = new Audio('assets/audio/impossible_mode_unlock.mp3');
   devUnlockSfx.volume = sfxVolume;
   devUnlockSfx.play().catch(() => {});
 
@@ -4843,6 +4962,20 @@ const GLIDER_SKINS = [
     checkUnlocked: (stats) => stats.totalAceOrBetter >= 20 && stats.hasGhost
   },
   {
+    id: 'greater_greatest_glider',
+    name: 'The Even Greater Greatest Glider Of All Time',
+    colorName: 'Astral Prism',
+    color: 0x00f0ff,
+    previewColor: '#ca8aff',
+    emissive: 0xa020f0,
+    emissiveIntensity: 0.75,
+    roughness: 0.08,
+    metalness: 0.96,
+    isGlowing: true,
+    reqText: 'Beat all 20 Staff Ghosts (All Violet Stars)',
+    checkUnlocked: (stats) => (stats.totalStaffBeaten || 0) >= 20
+  },
+  {
     id: 'glider_money_bag',
     name: 'Money Bag',
     colorName: 'Banknote Green',
@@ -5066,6 +5199,20 @@ const GHOST_SKINS = [
     metalness: 0.1,
     reqText: 'Click "Buy: 5.99" to unlock!',
     checkUnlocked: () => !!localStorage.getItem('glider_unlocked_piggy_bank')
+  },
+  {
+    id: 'ghost_water_ripple',
+    name: 'Ripple Current',
+    colorName: 'Animated Cyan Water Ripple',
+    color: 0x00f0ff,
+    previewColor: '#00f0ff',
+    emissive: 0x00c8ff,
+    emissiveIntensity: 0.8,
+    roughness: 0.15,
+    metalness: 0.55,
+    isGlowing: true,
+    reqText: 'Earn Cyan Stars on all 6 maps (All Staff & Expert Ghosts)',
+    checkUnlocked: (stats) => (stats.totalStaffBeaten || 0) >= 20 && (stats.totalExpertBeaten || 0) >= 6
   }
 ];
 

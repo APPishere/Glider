@@ -4,11 +4,11 @@ function init() {
   scene = new THREE.Scene();
 
   const isMobileDeviceCheck = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || window.matchMedia('(pointer: coarse)').matches;
-  camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 1.2, isMobileDeviceCheck ? 16000 : 32000);
+  camera = new THREE.PerspectiveCamera(70, getViewportWidth() / getViewportHeight(), 1.2, isMobileDeviceCheck ? 16000 : 32000);
   scene.add(camera);
 
   renderer = new THREE.WebGLRenderer({ canvas, antialias: !isMobileDeviceCheck });
-  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setSize(getViewportWidth(), getViewportHeight());
   const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
   renderer.setPixelRatio(isMobile ? 1.0 : Math.min(window.devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -35,8 +35,13 @@ function init() {
     const rect = minimapCanvas.getBoundingClientRect();
     const mw = minimapCanvas.width;
     const mh = minimapCanvas.height;
-    const mx = (e.clientX - rect.left) * (mw / rect.width);
-    const my = (e.clientY - rect.top) * (mh / rect.height);
+    const pt = getRotatedCoords(e.clientX, e.clientY);
+    const rLeft = isForceRotatedLandscape() ? rect.top : rect.left;
+    const rTop = isForceRotatedLandscape() ? (window.innerWidth - rect.right) : rect.top;
+    const rW = isForceRotatedLandscape() ? rect.height : rect.width;
+    const rH = isForceRotatedLandscape() ? rect.width : rect.height;
+    const mx = (pt.x - rLeft) * (mw / rW);
+    const my = (pt.y - rTop) * (mh / rH);
 
     const targetX = THREE.MathUtils.mapLinear(mx, 12, mw - 12, b.minX, b.maxX);
     const targetZ = THREE.MathUtils.mapLinear(my, 12, mh - 12, b.minZ, b.maxZ);
@@ -68,9 +73,9 @@ buildParagliderMesh();
   setGraphicsQuality(graphicsQuality, true);
 
   window.addEventListener('resize', () => {
-    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.aspect = getViewportWidth() / getViewportHeight();
     camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setSize(getViewportWidth(), getViewportHeight());
     resizeHudCanvas();
     const isFlight = isFlightState();
     if (!isFlight) {
@@ -143,6 +148,12 @@ buildParagliderMesh();
     audio.init();
     keys[e.code] = true;
     if (e.repeat) return;
+    if (gameState === 'RACING' || gameState === 'RUNUP') {
+      const camCodes = (keybinds && keybinds.toggleCamera) || defaultKeybinds.toggleCamera || ['KeyV', 'KeyP'];
+      if (camCodes.includes(e.code)) {
+        toggleThirdPersonCam();
+      }
+    }
     if (gameState === 'RACING') {
       const barrelRollCodes = (keybinds && keybinds.barrelRoll) || defaultKeybinds.barrelRoll || ['KeyF', 'KeyB'];
       if (barrelRollCodes.includes(e.code)) {
@@ -893,6 +904,143 @@ const { moneyBagTexture, moneyBagEmissiveTexture } = (() => {
   return { moneyBagTexture: diffTex, moneyBagEmissiveTexture: emTex };
 })();
 
+const waterRippleDroneTexture = (() => {
+  const size = 256;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  const img = ctx.createImageData(size, size);
+
+  let s = 4242;
+  const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  const waves = [];
+  for (let i = 0; i < 12; i++) {
+    waves.push({
+      fx: Math.floor(1 + rnd() * 7) * (rnd() > 0.5 ? 1 : -1),
+      fy: Math.floor(1 + rnd() * 7),
+      amp: 1.0 / (1.0 + i * 0.35),
+      ph: rnd() * Math.PI * 2
+    });
+  }
+
+  const k = 2 * Math.PI / size;
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      let hVal = 0;
+      for (let i = 0; i < waves.length; i++) {
+        const w = waves[i];
+        hVal += Math.sin((w.fx * x + w.fy * y) * k + w.ph) * w.amp;
+      }
+      const n = Math.min(1, Math.max(0, (hVal + 2.4) / 4.8));
+      const crest = Math.pow(n, 2.2);
+      const idx = (y * size + x) * 4;
+      img.data[idx] = Math.round(crest * 160);
+      img.data[idx + 1] = Math.round(145 + n * 110);
+      img.data[idx + 2] = Math.round(215 + n * 40);
+      img.data[idx + 3] = 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(3, 2);
+  return tex;
+})();
+
+function updateWaterRippleDroneTexture(dt) {
+  if (!waterRippleDroneTexture) return;
+  const t = performance.now() * 0.001;
+  waterRippleDroneTexture.offset.x += (0.16 + Math.sin(t * 0.9) * 0.05) * dt;
+  waterRippleDroneTexture.offset.y += (0.11 + Math.cos(t * 0.7) * 0.04) * dt;
+}
+
+function buildWaterRippleDrone(group) {
+  const mat = new THREE.MeshStandardMaterial({
+    color: 0xffffff,
+    map: waterRippleDroneTexture,
+    emissiveMap: waterRippleDroneTexture,
+    emissive: 0x00f0ff,
+    emissiveIntensity: 0.75,
+    roughness: 0.14,
+    metalness: 0.55,
+    side: THREE.DoubleSide
+  });
+  const bodyGeom = new THREE.ConeGeometry(5, 24, 4);
+  bodyGeom.rotateX(-Math.PI / 2);
+  const body = new THREE.Mesh(bodyGeom, mat);
+  group.add(body);
+
+  const wingGeom = new THREE.BoxGeometry(42, 0.4, 6);
+  const wing = new THREE.Mesh(wingGeom, mat);
+  wing.position.set(0, 0, 3);
+  group.add(wing);
+}
+
+const { greaterGreatestTexture, greaterGreatestEmissiveTexture } = (() => {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1024;
+  canvas.height = 256;
+  const ctx = canvas.getContext('2d');
+
+  const emCanvas = document.createElement('canvas');
+  emCanvas.width = 1024;
+  emCanvas.height = 256;
+  const emCtx = emCanvas.getContext('2d');
+
+  const grad = ctx.createLinearGradient(0, 0, 1024, 256);
+  grad.addColorStop(0, '#120424');
+  grad.addColorStop(0.25, '#5b12a8');
+  grad.addColorStop(0.5, '#00f0ff');
+  grad.addColorStop(0.75, '#5b12a8');
+  grad.addColorStop(1, '#120424');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 1024, 256);
+
+  emCtx.fillStyle = '#090212';
+  emCtx.fillRect(0, 0, 1024, 256);
+
+  ctx.fillStyle = '#f1c40f';
+  ctx.fillRect(0, 0, 1024, 14);
+  ctx.fillRect(0, 242, 1024, 14);
+  emCtx.fillStyle = '#f1c40f';
+  emCtx.fillRect(0, 0, 1024, 14);
+  emCtx.fillRect(0, 242, 1024, 14);
+
+  let s = 7777;
+  const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  for (let i = 0; i < 240; i++) {
+    const x = rnd() * 1024;
+    const y = 20 + rnd() * 216;
+    const r = 1 + rnd() * 2;
+    const col = i % 3 === 0 ? '#00f0ff' : (i % 3 === 1 ? '#f1c40f' : '#ffffff');
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+    emCtx.fillStyle = col;
+    emCtx.beginPath();
+    emCtx.arc(x, y, r * 1.25, 0, Math.PI * 2);
+    emCtx.fill();
+  }
+
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '900 22px monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText('GREATER GREATEST', 512, 134);
+  emCtx.fillStyle = '#00f0ff';
+  emCtx.font = '900 22px monospace';
+  emCtx.textAlign = 'center';
+  emCtx.fillText('GREATER GREATEST', 512, 134);
+
+  return {
+    greaterGreatestTexture: new THREE.CanvasTexture(canvas),
+    greaterGreatestEmissiveTexture: new THREE.CanvasTexture(emCanvas)
+  };
+})();
+
 function createSkinMaterial(skinId) {
   const skin = GLIDER_SKINS.find(s => s.id === skinId) || GLIDER_SKINS[0];
 
@@ -979,6 +1127,18 @@ function createSkinMaterial(skinId) {
       emissiveIntensity: 0.75,
       roughness: 0.35,
       metalness: 0.15,
+      side: THREE.DoubleSide
+    });
+  }
+
+  if (skinId === 'greater_greatest_glider') {
+    return new THREE.MeshStandardMaterial({
+      map: greaterGreatestTexture,
+      emissiveMap: greaterGreatestEmissiveTexture,
+      emissive: 0x00f0ff,
+      emissiveIntensity: 0.7,
+      roughness: 0.12,
+      metalness: 0.92,
       side: THREE.DoubleSide
     });
   }
@@ -1581,6 +1741,26 @@ function getTrackStats() {
   const gpCups = ['sunrise', 'ember', 'gale', 'aether', 'odyssey', 'aphelion'];
   const gpCupsWith2Stars = gpCups.filter(c => parseInt(localStorage.getItem(`gp_stars_${c}`) || '0', 10) >= 2).length;
 
+  let totalStaffBeaten = 0;
+  let totalExpertBeaten = 0;
+  if (typeof hasBeatStaffGhost === 'function') {
+    courses.forEach(c => {
+      subs.forEach(s => {
+        if (COURSES[c] && COURSES[c].subtracks[s] && hasBeatStaffGhost(c, s)) {
+          totalStaffBeaten++;
+        }
+      });
+    });
+  }
+  if (typeof EXPERT_GHOSTS !== 'undefined' && typeof hasBeatExpertGhost === 'function') {
+    courses.forEach(c => {
+      const ex = EXPERT_GHOSTS[c];
+      if (ex && hasBeatExpertGhost(c, ex.subtrack)) {
+        totalExpertBeaten++;
+      }
+    });
+  }
+
   return {
     totalBronzeOrBetter,
     totalSilverOrBetter,
@@ -1596,7 +1776,9 @@ function getTrackStats() {
     totalHardDailiesCompleted,
     completedTimeTrials,
     totalTimeTrialRuns,
-    gpCupsWith2Stars
+    gpCupsWith2Stars,
+    totalStaffBeaten,
+    totalExpertBeaten
   };
 }
 
@@ -1714,10 +1896,10 @@ function initShopPreview() {
   shopScene.add(shopDroneGroup);
 }
 const SHOP_TV_GIFS = [
-  "suspiciousfella.gif",
-  "love.gif",
-  "maneatingburg.gif",
-  "skulltv.png"
+  "assets/img/suspiciousfella.gif",
+  "assets/img/love.gif",
+  "assets/img/maneatingburg.gif",
+  "assets/img/skulltv.png"
 
   // ADD MORE TV GIFS HERE
 ];
@@ -1729,7 +1911,7 @@ let suspiciousFellaDuration = 2500;
 
 if (typeof window !== 'undefined' && 'ImageDecoder' in window) {
   try {
-    fetch('suspiciousfella.gif')
+    fetch('assets/img/suspiciousfella.gif')
       .then(res => res.ok ? res.arrayBuffer() : null)
       .then(async buffer => {
         if (!buffer) return;
@@ -1773,10 +1955,10 @@ function setShopTvImage(gifName) {
   }
 
   
-  if (gifName === 'suspiciousfella.gif') {
+  if (gifName === 'assets/img/suspiciousfella.gif') {
     tvTransitionTimeout = setTimeout(() => {
 
-      setShopTvImage('suspiciousfellaloop.gif');
+      setShopTvImage('assets/img/suspiciousfellaloop.gif');
     }, suspiciousFellaDuration);
   }
 }
@@ -1784,7 +1966,7 @@ function setShopTvImage(gifName) {
 let tvClickCount = 0;
 
 const speedometerPointer2Img = new Image();
-speedometerPointer2Img.src = 'speedemeterpointer2.png';
+speedometerPointer2Img.src = 'assets/img/speedemeterpointer2.png';
 
 let isShopTvBroken = false;
 
@@ -1792,7 +1974,7 @@ function checkShopTvOnOpen() {
   clearShopTvTimer();
   if (Math.random() < 0.01) {
     isShopTvBroken = true;
-    setShopTvImage('brokenTV.png');
+    setShopTvImage('assets/img/brokenTV.png');
     if (typeof stopMenuTheme === 'function') {
       stopMenuTheme(true);
     }
@@ -1809,7 +1991,7 @@ function onShopTvClick() {
   tvClickCount++;
 
   if (tvClickCount % 2 === 1) {
-    setShopTvImage('Tvturnedoff.gif');
+    setShopTvImage('assets/img/Tvturnedoff.gif');
   } else {
     const randomGif = SHOP_TV_GIFS[Math.floor(Math.random() * SHOP_TV_GIFS.length)];
     setShopTvImage(randomGif);
@@ -1914,7 +2096,7 @@ function updateMenuNotifications() {
         if (!badge) {
           badge = document.createElement('img');
           badge.className = 'btn-notif-badge ' + badgeClass;
-          badge.src = 'Animatedexclamtion.gif';
+          badge.src = 'assets/img/Animatedexclamtion.gif';
           badge.alt = '!';
           badge.draggable = false;
           parent.appendChild(badge);
@@ -1958,6 +2140,7 @@ const GLIDER_SORT_ORDER = [
   'glider_tryhard',
   'aphelion_apex',
   'all_ace',
+  'greater_greatest_glider',
   'glider_santa',
   'glider_halloween',
   'glider_16bit',
@@ -1978,6 +2161,7 @@ const GHOST_SORT_ORDER = [
   'ghost_apex_warden',
   'ghost_t9',
   'ghost_404',
+  'ghost_water_ripple',
   'ghost_krampus',
   'ghost_16bit',
   'ghost_piggy_bank'
@@ -2074,7 +2258,7 @@ function renderShop() {
           <div class="shop-item-name">${theme.name}</div>
           <div class="shop-item-status">${statusText} • <span style="color: var(--gold);">${theme.colorName}</span></div>
         </div>
-        ${isUnseen ? '<img src="Animatedexclamtion.gif" class="shop-item-notif-badge" alt="!">' : ''}
+        ${isUnseen ? '<img src="assets/img/Animatedexclamtion.gif" class="shop-item-notif-badge" alt="!">' : ''}
       `;
 
       item.addEventListener('click', () => {
@@ -2119,7 +2303,7 @@ function renderShop() {
         <div class="shop-item-name">${skin.name}</div>
         <div class="shop-item-status">${statusText} • <span style="color: var(--gold);">${skin.colorName}</span></div>
       </div>
-      ${isUnseen ? '<img src="Animatedexclamtion.gif" class="shop-item-notif-badge" alt="!">' : ''}
+      ${isUnseen ? '<img src="assets/img/Animatedexclamtion.gif" class="shop-item-notif-badge" alt="!">' : ''}
     `;
 
     item.addEventListener('click', () => {
@@ -2165,7 +2349,7 @@ function renderShop() {
         <div class="shop-item-name">${skin.name}</div>
         <div class="shop-item-status">${statusText} • <span style="color: var(--gold);">${skin.colorName}</span></div>
       </div>
-      ${isUnseen ? '<img src="Animatedexclamtion.gif" class="shop-item-notif-badge" alt="!">' : ''}
+      ${isUnseen ? '<img src="assets/img/Animatedexclamtion.gif" class="shop-item-notif-badge" alt="!">' : ''}
     `;
 
     item.addEventListener('click', () => {
@@ -2327,6 +2511,9 @@ function renderShop() {
     } else if (inspectedGhostId === 'ghost_piggy_bank') {
       buildPiggyBankDrone(shopDroneGroup, previewMat);
       shopDroneGroup.is2DDrone = false;
+    } else if (inspectedGhostId === 'ghost_water_ripple') {
+      buildWaterRippleDrone(shopDroneGroup);
+      shopDroneGroup.is2DDrone = false;
     } else {
       const bodyGeom = new THREE.ConeGeometry(5, 24, 4);
       bodyGeom.rotateX(-Math.PI / 2);
@@ -2413,6 +2600,7 @@ function renderShop() {
         } else if (inspectedType === 'ghost') {
           localStorage.setItem('glider_equipped_ghost_skin', inspectedSkin.id);
           if (ghostDroneGroup) createGhostDroneMesh();
+          if (typeof buildPlayerThirdPersonMesh === 'function') buildPlayerThirdPersonMesh();
         } else if (inspectedType === 'theme') {
           localStorage.setItem('glider_hud_theme', inspectedSkin.id);
           if (typeof updateHudTheme === 'function') updateHudTheme();
@@ -2468,11 +2656,73 @@ let finishSavedTime = 0;
 let finishSavedRank = 1;
 let finishSequenceTimer = 0;
 
+let playerThirdPersonMesh = null;
+
+function buildPlayerThirdPersonMesh() {
+  if (playerThirdPersonMesh && scene) {
+    scene.remove(playerThirdPersonMesh);
+    playerThirdPersonMesh = null;
+  }
+  if (!scene) return;
+  playerThirdPersonMesh = buildDroneGroupForSkin(getEquippedGhostSkinId());
+  playerThirdPersonMesh.visible = false;
+  scene.add(playerThirdPersonMesh);
+}
+
 function updateCameraView(shakeX = 0, shakeY = 0, snap = false) {
   if (devFreeCam) {
     if (paragliderWingGroup) paragliderWingGroup.visible = false;
+    if (playerThirdPersonMesh) playerThirdPersonMesh.visible = false;
     return;
   }
+
+  const isFlightView = (gameState === 'RACING' || gameState === 'RUNUP' || gameState === 'FINISHING' || gameState === 'GP_FINALE');
+
+  if (thirdPersonCam && isFlightView) {
+    if (paragliderWingGroup) paragliderWingGroup.visible = false;
+    if (!playerThirdPersonMesh) buildPlayerThirdPersonMesh();
+
+    const camYaw = player.yaw + (player.rudderDeflection * 0.35);
+    const camPitch = player.pitch * 0.55;
+    const distBehind = 48;
+    const heightAbove = 13;
+    const cosP = Math.cos(camPitch);
+    const fwdX = -Math.sin(camYaw) * cosP;
+    const fwdY = Math.sin(camPitch);
+    const fwdZ = -Math.cos(camYaw) * cosP;
+
+    camera.position.set(
+      player.pos.x - fwdX * distBehind + shakeX,
+      player.pos.y - fwdY * distBehind + heightAbove + shakeY,
+      player.pos.z - fwdZ * distBehind
+    );
+    camera.lookAt(
+      player.pos.x + fwdX * 28,
+      player.pos.y + fwdY * 28 + 2,
+      player.pos.z + fwdZ * 28
+    );
+    camera.rotation.z = 0;
+
+    if (playerThirdPersonMesh) {
+      playerThirdPersonMesh.visible = true;
+      playerThirdPersonMesh.position.copy(player.pos);
+      playerThirdPersonMesh.rotation.set(0, 0, 0);
+      playerThirdPersonMesh.rotation.order = 'YXZ';
+      playerThirdPersonMesh.rotation.y = player.yaw + (player.rudderDeflection * 0.85);
+      playerThirdPersonMesh.rotation.x = player.pitch;
+      playerThirdPersonMesh.rotation.z = player.roll;
+      if (playerThirdPersonMesh.is2DDrone) {
+        update2DDroneMesh(playerThirdPersonMesh, camera);
+      }
+    }
+
+    camSmoothYaw = camera.rotation.y;
+    camSmoothPitch = camera.rotation.x;
+    camSmoothRoll = 0;
+    return;
+  }
+
+  if (playerThirdPersonMesh) playerThirdPersonMesh.visible = false;
   if (paragliderWingGroup && !paragliderWingGroup.visible && gameState !== 'CREDITS' && gameState !== 'GHOST_FLEET_CINEMATIC' && gameState !== 'KRAMPUS_CINEMATIC' && gameState !== 'MP_CINEMATIC' && gameState !== 'MP_LOADING') {
     paragliderWingGroup.visible = true;
   }
@@ -2622,27 +2872,27 @@ function buildParagliderMesh() {
 
 
 const FINISH_PLACE_IMAGES = {
-  1: '1stplace.png', 
-  2: '2ndplace.png', 
-  3: '3rdplace.png',
-  4: '4thplace.png',
-  5: '5thplace.png', 
+  1: 'assets/img/1stplace.png', 
+  2: 'assets/img/2ndplace.png', 
+  3: 'assets/img/3rdplace.png',
+  4: 'assets/img/4thplace.png',
+  5: 'assets/img/5thplace.png', 
 };
 
 const FINISH_TEXT_IMAGES = {
-  1: 'finish.png',
-  2: '2ndplacefinish.png',
-  3: '3rdplacefinish.png',
-  4: '4thplacefinish.png',
-  5: '5thplacefinish.png'
+  1: 'assets/img/finish.png',
+  2: 'assets/img/2ndplacefinish.png',
+  3: 'assets/img/3rdplacefinish.png',
+  4: 'assets/img/4thplacefinish.png',
+  5: 'assets/img/5thplacefinish.png'
 };
 
 const FINISH_BANNER_IMAGES = {
-  1: 'finishbanner.png',
-  2: 'lessthan1stbanner.png',
-  3: 'lessthan1stbanner.png',
-  4: 'lessthan1stbanner.png',
-  5: 'lessthan1stbanner.png'
+  1: 'assets/img/finishbanner.png',
+  2: 'assets/img/lessthan1stbanner.png',
+  3: 'assets/img/lessthan1stbanner.png',
+  4: 'assets/img/lessthan1stbanner.png',
+  5: 'assets/img/lessthan1stbanner.png'
 };
 
 function showRaceFinishBannerForRank(rank, isTimeTrial = false) {
@@ -2659,7 +2909,7 @@ function showRaceFinishBannerForRank(rank, isTimeTrial = false) {
     const placeWrap = document.getElementById('rfb-place-container');
 
     if (bannerImg) {
-      const bannerSrc = isTimeTrial ? 'finishbanner.png' : (FINISH_BANNER_IMAGES[safeRank] || 'lessthan1stbanner.png');
+      const bannerSrc = isTimeTrial ? 'assets/img/finishbanner.png' : (FINISH_BANNER_IMAGES[safeRank] || 'assets/img/lessthan1stbanner.png');
       bannerImg.src = bannerSrc;
       bannerImg.style.animation = 'none';
       void bannerImg.offsetWidth;
@@ -2667,7 +2917,7 @@ function showRaceFinishBannerForRank(rank, isTimeTrial = false) {
     }
 
     if (textImg) {
-      const textSrc = isTimeTrial ? 'finish.png' : (FINISH_TEXT_IMAGES[safeRank] || 'finish.png');
+      const textSrc = isTimeTrial ? 'assets/img/finish.png' : (FINISH_TEXT_IMAGES[safeRank] || 'assets/img/finish.png');
       textImg.src = textSrc;
       textImg.style.animation = 'none';
       void textImg.offsetWidth;
@@ -2726,14 +2976,9 @@ function triggerRaceFinishSequence() {
 }
 
 
-function createGhostDroneMesh() {
-  if (ghostDroneGroup) {
-    environmentGroup.remove(ghostDroneGroup);
-    ghostDroneGroup = null;
-  }
-
-  const equippedSkinId = getEquippedGhostSkinId();
-  ghostDroneGroup = new THREE.Group();
+function buildDroneGroupForSkin(skinId) {
+  const grp = new THREE.Group();
+  const equippedSkinId = skinId || getEquippedGhostSkinId();
 
   if (equippedSkinId === 'ghost_16bit') {
     const quadGeom = new THREE.PlaneGeometry(38, 20.27);
@@ -2746,66 +2991,71 @@ function createGhostDroneMesh() {
     });
     const quadMesh = new THREE.Mesh(quadGeom, quadMat);
     quadMesh.name = 'spriteDroneQuad';
-    ghostDroneGroup.add(quadMesh);
-    ghostDroneGroup.is2DDrone = true;
+    grp.add(quadMesh);
+    grp.is2DDrone = true;
   } else if (equippedSkinId === 'ghost_gold') {
-    const mat = createGhostSkinMaterial(equippedSkinId);
-    buildGoldDrone(ghostDroneGroup, mat);
-    ghostDroneGroup.is2DDrone = false;
+    buildGoldDrone(grp, createGhostSkinMaterial(equippedSkinId));
+    grp.is2DDrone = false;
   } else if (equippedSkinId === 'ghost_krampus') {
-    const mat = createGhostSkinMaterial(equippedSkinId);
-    buildKrampusDrone(ghostDroneGroup, mat);
-    ghostDroneGroup.is2DDrone = false;
+    buildKrampusDrone(grp, createGhostSkinMaterial(equippedSkinId));
+    grp.is2DDrone = false;
   } else if (equippedSkinId === 'ghost_clockwork') {
-    const mat = createGhostSkinMaterial(equippedSkinId);
-    buildClockworkDrone(ghostDroneGroup, mat);
-    ghostDroneGroup.is2DDrone = false;
+    buildClockworkDrone(grp, createGhostSkinMaterial(equippedSkinId));
+    grp.is2DDrone = false;
   } else if (equippedSkinId === 'ghost_apex_warden') {
-    const mat = createGhostSkinMaterial(equippedSkinId);
-    buildApexWardenDrone(ghostDroneGroup, mat);
-    ghostDroneGroup.is2DDrone = false;
+    buildApexWardenDrone(grp, createGhostSkinMaterial(equippedSkinId));
+    grp.is2DDrone = false;
   } else if (equippedSkinId === 'ghost_404') {
-    const mat = createGhostSkinMaterial(equippedSkinId);
-    buildMatrixDrone(ghostDroneGroup, mat);
-    ghostDroneGroup.is2DDrone = false;
+    buildMatrixDrone(grp, createGhostSkinMaterial(equippedSkinId));
+    grp.is2DDrone = false;
   } else if (equippedSkinId === 'ghost_scrapheap') {
-    buildScrapheapDrone(ghostDroneGroup);
-    ghostDroneGroup.is2DDrone = false;
+    buildScrapheapDrone(grp);
+    grp.is2DDrone = false;
   } else if (equippedSkinId === 'ghost_t9') {
-    buildT9Drone(ghostDroneGroup);
-    ghostDroneGroup.is2DDrone = false;
+    buildT9Drone(grp);
+    grp.is2DDrone = false;
   } else if (equippedSkinId === 'ghost_paper_airplane') {
-    const mat = createGhostSkinMaterial(equippedSkinId);
-    buildPaperAirplane(ghostDroneGroup, mat);
-    ghostDroneGroup.is2DDrone = false;
+    buildPaperAirplane(grp, createGhostSkinMaterial(equippedSkinId));
+    grp.is2DDrone = false;
   } else if (equippedSkinId === 'ghost_ace_circuit') {
-    const mat = createGhostSkinMaterial(equippedSkinId);
-    buildAceCircuitDrone(ghostDroneGroup, mat);
-    ghostDroneGroup.is2DDrone = false;
+    buildAceCircuitDrone(grp, createGhostSkinMaterial(equippedSkinId));
+    grp.is2DDrone = false;
   } else if (equippedSkinId === 'ghost_piggy_bank') {
-    const mat = createGhostSkinMaterial(equippedSkinId);
-    buildPiggyBankDrone(ghostDroneGroup, mat);
-    ghostDroneGroup.is2DDrone = false;
+    buildPiggyBankDrone(grp, createGhostSkinMaterial(equippedSkinId));
+    grp.is2DDrone = false;
+  } else if (equippedSkinId === 'ghost_water_ripple') {
+    buildWaterRippleDrone(grp);
+    grp.is2DDrone = false;
   } else {
     const mat = createGhostSkinMaterial(equippedSkinId);
     const bodyGeom = new THREE.ConeGeometry(5, 24, 4);
     bodyGeom.rotateX(-Math.PI / 2);
     const body = new THREE.Mesh(bodyGeom, mat);
-    ghostDroneGroup.add(body);
+    grp.add(body);
 
     const wingGeom = new THREE.BoxGeometry(42, 0.4, 6);
     const wing = new THREE.Mesh(wingGeom, mat);
     wing.position.set(0, 0, 3);
-    ghostDroneGroup.add(wing);
-    ghostDroneGroup.is2DDrone = false;
+    grp.add(wing);
+    grp.is2DDrone = false;
   }
 
+  return grp;
+}
+
+function createGhostDroneMesh(overrideSkinId) {
+  if (ghostDroneGroup) {
+    environmentGroup.remove(ghostDroneGroup);
+    ghostDroneGroup = null;
+  }
+
+  ghostDroneGroup = buildDroneGroupForSkin(overrideSkinId || getEquippedGhostSkinId());
   environmentGroup.add(ghostDroneGroup);
 }
 
 function resizeHudCanvas() {
-  hudCanvas.width = window.innerWidth;
-  hudCanvas.height = window.innerHeight;
+  hudCanvas.width = getViewportWidth();
+  hudCanvas.height = getViewportHeight();
   if (hudCtx) {
     hudCtx.imageSmoothingEnabled = true;
     hudCtx.imageSmoothingQuality = 'high';
@@ -5468,7 +5718,7 @@ setupTrackHazards(courseKey, activeSubtrack);
   }
 
   if (CHRISTMAS_EVENT_ACTIVE && courseKey === 'glacial') {
-    const pTex = createPixelTexture('present.png');
+    const pTex = createPixelTexture('assets/img/present.png');
     const pGeom = new THREE.BoxGeometry(16, 16, 16);
     const pMat = new THREE.MeshStandardMaterial({
       map: pTex,
@@ -5606,6 +5856,69 @@ function showGhostDeltaCheckpoint(diff, spdDiff = 0) {
 }
 
 function loadGhostDrone() {
+  savedGhostData = null;
+  ghostWaypointTimes = {};
+  if (ghostDroneGroup) {
+    environmentGroup.remove(ghostDroneGroup);
+    ghostDroneGroup = null;
+  }
+
+  const ttMode = (typeof selectedTtGhostType !== 'undefined') ? selectedTtGhostType : 'pb';
+
+  if (ttMode === 'staff' && typeof getStaffGhostForTrack === 'function') {
+    const st = getStaffGhostForTrack(selectedCourseId, selectedSubtrack);
+    if (st) {
+      if (st.frames && st.frames.length > 2) {
+        savedGhostData = normalizeGhostFrames(st.frames);
+        createGhostDroneMesh(st.drone || 'ghost_default');
+        precomputeGhostWaypointTimes();
+      } else if (st.file) {
+        const expectedCourse = selectedCourseId;
+        const expectedSub = selectedSubtrack;
+        fetch(st.file)
+          .then(res => res.ok ? res.json() : null)
+          .then(payload => {
+            if (!payload) return;
+            registerGhostData('staff', expectedCourse, expectedSub, payload);
+            if (selectedCourseId === expectedCourse && selectedSubtrack === expectedSub && selectedTtGhostType === 'staff' && st.frames && st.frames.length > 2) {
+              savedGhostData = normalizeGhostFrames(st.frames);
+              createGhostDroneMesh(st.drone || 'ghost_default');
+              precomputeGhostWaypointTimes();
+            }
+          })
+          .catch(() => {});
+      }
+      return;
+    }
+  }
+
+  if (ttMode === 'expert' && typeof getExpertGhostForTrack === 'function' && hasBeatStaffGhost(selectedCourseId, selectedSubtrack)) {
+    const ex = getExpertGhostForTrack(selectedCourseId, selectedSubtrack);
+    if (ex) {
+      if (ex.frames && ex.frames.length > 2) {
+        savedGhostData = normalizeGhostFrames(ex.frames);
+        createGhostDroneMesh(ex.drone || 'ghost_gold');
+        precomputeGhostWaypointTimes();
+      } else if (ex.file) {
+        const expectedCourse = selectedCourseId;
+        const expectedSub = selectedSubtrack;
+        fetch(ex.file)
+          .then(res => res.ok ? res.json() : null)
+          .then(payload => {
+            if (!payload) return;
+            registerGhostData('expert', expectedCourse, expectedSub, payload);
+            if (selectedCourseId === expectedCourse && selectedSubtrack === expectedSub && selectedTtGhostType === 'expert' && ex.frames && ex.frames.length > 2) {
+              savedGhostData = normalizeGhostFrames(ex.frames);
+              createGhostDroneMesh(ex.drone || 'ghost_gold');
+              precomputeGhostWaypointTimes();
+            }
+          })
+          .catch(() => {});
+      }
+      return;
+    }
+  }
+
   const ghostKey = `ghost_${selectedCourseId}_${selectedSubtrack}`;
   let data = ghostCache[ghostKey] || null;
   if (!data) {
@@ -5633,9 +5946,6 @@ function loadGhostDrone() {
     ghostCache[ghostKey] = savedGhostData;
     createGhostDroneMesh();
     precomputeGhostWaypointTimes();
-  } else {
-    savedGhostData = null;
-    ghostWaypointTimes = {};
   }
 }
 

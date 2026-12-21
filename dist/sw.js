@@ -1,217 +1,240 @@
-const CACHE_NAME = 'glider-cache-v38';
+const CACHE_NAME = 'glider-cache-v39';
 
 const CORE_ASSETS = [
-  './',
-  './index.html',
-  './style.css',
-  './manifest.json',
-  './icon.png',
-  './js/core.js',
-  './js/game.js',
-  './js/ui.js',
-  './js/tutorial.js',
-  './js/multiplayer.js',
-  './aphelionlogo.png',
-  './gliderfontthing.png',
-  './glidercurser.png',
-  './glidercurser_select.png',
-  'https://cdn.jsdelivr.net/npm/three@0.152.0/build/three.min.js',
-  'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js'
+  "./",
+  "./index.html",
+  "./style.css",
+  "./manifest.json",
+  "./icon.png",
+  "./js/core.js",
+  "./js/game.js",
+  "./js/multiplayer.js",
+  "./js/staff-ghosts.js",
+  "./js/tutorial.js",
+  "./js/ui.js",
+  "https://cdn.jsdelivr.net/npm/three@0.152.0/build/three.min.js",
+  "https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"
 ];
 
 const EXTRA_ASSETS = [
-  './startup.mp3',
-  './intro64.mp3',
-  './impossible_mode_unlock.mp3',
-  './Glider_Menu_Theme_v2.wav',
-  './glidermenutheme2.wav',
-  './elevatorshopmusic.wav',
-  './escmusicglider2.mp3',
-  './okayithinkthisisdone.mp3',
-  './shopmenumusic2.mp3',
-  './creditsgliderscreen.mp3',
-  './interact1.mp3',
-  './interact 2.mp3',
-  './interact 3.mp3',
-  './interact 4.mp3',
-  './jingle64.mp3',
-  './jingle64-2.mp3',
-  './jingle64-3.mp3',
-  './jingle64-4.mp3',
-  './jingle64-5.mp3',
-  './jingle64-6.mp3',
-  './jingle64-8.mp3',
-  './Keycurser.png',
-  './rudderleft.png',
-  './rudderRight.png',
-  './rudderleftclick.png',
-  './rudderrightclick.png',
-  './breakbutton.png',
-  './D-pad.png',
-  './dpadright.png',
-  './dpaddownright.png',
-  './dpaddown.png',
-  './dpaddownleft.png',
-  './dpadleft.png',
-  './dpadupleft.png',
-  './Dpadup.png',
-  './dpadupright.png',
-  './gliderfonthting2.png',
-  './singletrack.png',
-  './grandprix.png',
-  './challenges.png',
-  './canyon.png',
-  './islands.png',
-  './cliffs.png',
-  './volcanomap.png',
-  './glacial.png',
-  './moon.png',
-  './shop.png',
-  './flightcontrols.png',
-  './randomshuffle.png',
-  './sunrisecup.png',
-  './embercup.png',
-  './galecup.png',
-  './aethercup.png',
-  './odysseycup.png',
-  './aphelioncup.png',
-  './topleftstats.png',
-  './bottomhud.png',
-  './theme2minimap.png',
-  './stuntsbutton.png',
-  './finishbanner.png',
-  './finish.png',
-  './lessthan1stbanner.png',
-  './1stplace.png',
-  './2ndplace.png',
-  './3rdplace.png',
-  './4thplace.png',
-  './5thplace.png',
-  './2ndplacefinish.png',
-  './3rdplacefinish.png',
-  './4thplacefinish.png',
-  './5thplacefinish.png',
-  './upcomingevent.gif',
-  './speed.png',
-  './speedemeterpointer2.png',
-  './bluering.png',
-  './grayring.png',
-  './16-bit_chaser_back.gif',
-  './16_bite_glider_top.png',
-  './16_bite_glider_left.png',
-  './16_bite_glider_right.png',
-  './unlockedmessage.png',
-  './gratestgliderunlockimage.png',
-  './aphelionapex.png',
-  './Grandprixtrophy.png',
-  './Tvturnedoff.gif',
-  './brokenTV.png',
-  './jukebox.png',
-  './musicdiscdefault.png',
-  './musicdisc64.png',
-  './suspiciousfella.gif',
-  './love.gif',
-  './maneatingburg.gif',
-  './skulltv.png',
-  './suspiciousfellaloop.gif',
-  './what_a_concept.gif',
-  './gliderdefaultbanner.png',
-  './blockBanner.png',
-  './pigbanner.png',
-  './moonbanner.png',
-  './fishbanner.png',
-  './akane.png',
-  './victoriusBanner.png',
-  './aphelionapexname.png',
-  './devtoolsonly.png',
-  './nopfpequiped.png',
-  './boatPFP.png',
-  './gliderPFPrga.png',
-  './RGBglider64PFP.png',
-  './victoriusPFP.png',
-  './emptypfp.png',
-  './krakenPFP.png',
-  './wavesPFP.png',
-  './gliderinair.png',
-  './susguyPFP.png',
-  './MeatyCrismson.png',
-  './mobilePortPFP.png',
-  './deterious mind.png',
-  './bigblueheart.png',
-  './akanePFP.png',
-  './TriStar.png',
-  './artistpfp1.png',
-  './artistpfp2.png',
-  './aphelionapexlogo.png',
-  './thatsallfools.png',
-  './halloweenbar.png',
-  './halloweenminimap.png',
-  './pumpkin.png',
-  './cornercobweb.png',
-  './bigcobweb.png',
-  './halloweenfence.png',
-  './halloweenfence2.png',
-  './filter.png',
-  './gamedirector.png',
-  './theapp_herename.png',
-  './leadprogramming.png',
-  './phyicsandaero.png',
-  './uiuxdesgin.png',
-  './glidercanopyanddrone.png',
-  './flightharnesanimation.png',
-  './aphleionsaveencoder.png',
-  './defaultOST.png',
-  './artand16bitvis.png',
-  './konekofirename.gif',
-  './2dsprites.png',
-  './konekofirename2.png',
-  './glider64disc2.png',
-  './seniorflightsaftey.png',
-  './LeadQA.png',
-  './doge_notdetectedname.png',
-  './juniorplay.png',
-  './rip_n00bname.png',
-  './foxbutbettername.png',
-  './specialthankseveryone.png',
-  './present.png',
-  './gliderbirdbackground.png',
-  './FlappyGlider.png',
-  './chimneytopclosed.png',
-  './brickwallforflappyglider.png',
-  './chimneytop.png'
+  "./assets/img/16-bit_chaser_back.gif",
+  "./assets/img/16_bit_chaser_down.png",
+  "./assets/img/16_bite_glider_left.png",
+  "./assets/img/16_bite_glider_right.png",
+  "./assets/img/16_bite_glider_top.png",
+  "./assets/img/1stplace.png",
+  "./assets/img/2dsprites.png",
+  "./assets/img/2ndplace.png",
+  "./assets/img/2ndplacefinish.png",
+  "./assets/img/3rdplace.png",
+  "./assets/img/3rdplacefinish.png",
+  "./assets/img/4thplace.png",
+  "./assets/img/4thplacefinish.png",
+  "./assets/img/5thplace.png",
+  "./assets/img/5thplacefinish.png",
+  "./assets/img/Animatedexclamtion.gif",
+  "./assets/img/D-pad.png",
+  "./assets/img/Dpadup.png",
+  "./assets/img/FlappyGlider.png",
+  "./assets/img/Grandprixtrophy.png",
+  "./assets/img/Keycurser.png",
+  "./assets/img/LeadQA.png",
+  "./assets/img/MeatyCrismson.png",
+  "./assets/img/RGBglider64PFP.png",
+  "./assets/img/TriStar.png",
+  "./assets/img/Tvturnedoff.gif",
+  "./assets/img/aethercup.png",
+  "./assets/img/akane.png",
+  "./assets/img/akanePFP.png",
+  "./assets/img/aphelionapex.png",
+  "./assets/img/aphelionapexlogo.png",
+  "./assets/img/aphelionapexname.png",
+  "./assets/img/aphelioncup.png",
+  "./assets/img/aphelionlogo.png",
+  "./assets/img/aphleionsaveencoder.png",
+  "./assets/img/artand16bitvis.png",
+  "./assets/img/artistpfp1.png",
+  "./assets/img/artistpfp2.png",
+  "./assets/img/bigblueheart.png",
+  "./assets/img/bigcobweb.png",
+  "./assets/img/blockBanner.png",
+  "./assets/img/bluering.png",
+  "./assets/img/boatPFP.png",
+  "./assets/img/bottomhud.png",
+  "./assets/img/breakbutton.png",
+  "./assets/img/brickwallforflappyglider.png",
+  "./assets/img/brokenTV.png",
+  "./assets/img/canyon.png",
+  "./assets/img/challenges.png",
+  "./assets/img/chimneytop.png",
+  "./assets/img/chimneytopclosed.png",
+  "./assets/img/cliffs.png",
+  "./assets/img/completefinish.png",
+  "./assets/img/cornercobweb.png",
+  "./assets/img/defaultOST.png",
+  "./assets/img/deterious mind.png",
+  "./assets/img/devtoolsonly.png",
+  "./assets/img/doge_notdetectedname.png",
+  "./assets/img/dpaddown.png",
+  "./assets/img/dpaddownleft.png",
+  "./assets/img/dpaddownright.png",
+  "./assets/img/dpadleft.png",
+  "./assets/img/dpadright.png",
+  "./assets/img/dpadupleft.png",
+  "./assets/img/dpadupright.png",
+  "./assets/img/embercup.png",
+  "./assets/img/emptypfp.png",
+  "./assets/img/filter.png",
+  "./assets/img/finish.png",
+  "./assets/img/finishbanner.png",
+  "./assets/img/fishbanner.png",
+  "./assets/img/flightcontrols.png",
+  "./assets/img/flightharnesanimation.png",
+  "./assets/img/flyoff.png",
+  "./assets/img/foxbutbettername.png",
+  "./assets/img/fullsheet.png",
+  "./assets/img/galecup.png",
+  "./assets/img/gamedirector.png",
+  "./assets/img/glacial.png",
+  "./assets/img/glider64disc2.png",
+  "./assets/img/gliderPFPrga.png",
+  "./assets/img/gliderbirdbackground.png",
+  "./assets/img/glidercanopyanddrone.png",
+  "./assets/img/glidercurser.png",
+  "./assets/img/glidercurser_select.png",
+  "./assets/img/gliderdefaultbanner.png",
+  "./assets/img/gliderfonthting2.png",
+  "./assets/img/gliderfontthing.png",
+  "./assets/img/gliderinair.png",
+  "./assets/img/glitched_1.gif",
+  "./assets/img/grandprix.png",
+  "./assets/img/gratestgliderunlockimage.png",
+  "./assets/img/grayring.png",
+  "./assets/img/halloweenbar.png",
+  "./assets/img/halloweenfence.png",
+  "./assets/img/halloweenfence2.png",
+  "./assets/img/halloweenminimap.png",
+  "./assets/img/islands.png",
+  "./assets/img/jukebox.png",
+  "./assets/img/juniorplay.png",
+  "./assets/img/konekofirename.gif",
+  "./assets/img/konekofirename2.png",
+  "./assets/img/krakenPFP.png",
+  "./assets/img/leadprogramming.png",
+  "./assets/img/lessthan1stbanner.png",
+  "./assets/img/love.gif",
+  "./assets/img/maneatingburg.gif",
+  "./assets/img/mobilePortPFP.png",
+  "./assets/img/moon.png",
+  "./assets/img/moonbanner.png",
+  "./assets/img/musicdisc64.png",
+  "./assets/img/musicdiscdefault.png",
+  "./assets/img/nopfpequiped.png",
+  "./assets/img/odysseycup.png",
+  "./assets/img/oranggliderpfp.png",
+  "./assets/img/phyicsandaero.png",
+  "./assets/img/pigbanner.png",
+  "./assets/img/pixil-gif-drawing_7.gif",
+  "./assets/img/present.png",
+  "./assets/img/pumpkin.png",
+  "./assets/img/randomshuffle.png",
+  "./assets/img/rip_n00bname.png",
+  "./assets/img/rudderRight.png",
+  "./assets/img/rudderleft.png",
+  "./assets/img/rudderleftclick.png",
+  "./assets/img/rudderrightclick.png",
+  "./assets/img/seniorflightsaftey.png",
+  "./assets/img/shop.png",
+  "./assets/img/singletrack.png",
+  "./assets/img/skulltv.png",
+  "./assets/img/specialthankseveryone.png",
+  "./assets/img/speed.png",
+  "./assets/img/speedemeterpointer2.png",
+  "./assets/img/stuntsbutton.png",
+  "./assets/img/sunrisecup.png",
+  "./assets/img/susguyPFP.png",
+  "./assets/img/suspiciousfella.gif",
+  "./assets/img/suspiciousfellaloop.gif",
+  "./assets/img/thatsallfools.png",
+  "./assets/img/theapp_herename.png",
+  "./assets/img/theme2minimap.png",
+  "./assets/img/topleftstats.png",
+  "./assets/img/uiuxdesgin.png",
+  "./assets/img/unlockedmessage.png",
+  "./assets/img/upcomingevent.gif",
+  "./assets/img/victoriusBanner.png",
+  "./assets/img/victoriusPFP.png",
+  "./assets/img/volcanomap.png",
+  "./assets/img/wavesPFP.png",
+  "./assets/img/what_a_concept.gif",
+  "./assets/img/woahlastnamecrazy.gif",
+  "./assets/audio/5ththeme.mp3",
+  "./assets/audio/Glider_Menu_Theme_v2.wav",
+  "./assets/audio/creditsgliderscreen.mp3",
+  "./assets/audio/elevatorshopmusic.wav",
+  "./assets/audio/escmusicglider2.mp3",
+  "./assets/audio/fifth.mp3",
+  "./assets/audio/first.mp3",
+  "./assets/audio/firstto4ththeme.mp3",
+  "./assets/audio/fourth.mp3",
+  "./assets/audio/glidermenutheme2.wav",
+  "./assets/audio/impossible_mode_unlock.mp3",
+  "./assets/audio/interact 2.mp3",
+  "./assets/audio/interact 3.mp3",
+  "./assets/audio/interact 4.mp3",
+  "./assets/audio/interact1.mp3",
+  "./assets/audio/intro64.mp3",
+  "./assets/audio/jingle64-2.mp3",
+  "./assets/audio/jingle64-3.mp3",
+  "./assets/audio/jingle64-4.mp3",
+  "./assets/audio/jingle64-5.mp3",
+  "./assets/audio/jingle64-6.mp3",
+  "./assets/audio/jingle64-8.mp3",
+  "./assets/audio/jingle64.mp3",
+  "./assets/audio/okayithinkthisisdone.mp3",
+  "./assets/audio/purchase_jingle.mp3",
+  "./assets/audio/purchase_jingle2.mp3",
+  "./assets/audio/purchase_jingle3.mp3",
+  "./assets/audio/second.mp3",
+  "./assets/audio/shopmenumusic2.mp3",
+  "./assets/audio/startup.mp3",
+  "./assets/audio/third.mp3",
+  "./ghosts/Doge_notedetectedStaffGhost.json",
+  "./ghosts/ExpertGhost.json",
+  "./ghosts/Rip_n00bStaffGhost.json"
 ];
 
-function delayMs(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
+async function precachePool(cache, urls, concurrency = 16) {
+  const existingKeys = await cache.keys();
+  const existingUrls = new Set(existingKeys.map((req) => req.url));
+  const queue = urls.filter((url) => {
+    try {
+      const absUrl = new URL(url, self.location.href).href;
+      return !existingUrls.has(absUrl);
+    } catch (e) {
+      return true;
+    }
+  });
 
-async function precacheExtrasSlowly() {
-  await delayMs(2000);
-  const cache = await caches.open(CACHE_NAME);
-  for (let i = 0; i < EXTRA_ASSETS.length; i += 2) {
-    const batch = EXTRA_ASSETS.slice(i, i + 2);
-    await Promise.all(
-      batch.map(async (url) => {
-        try {
-          const hit = await cache.match(url, { ignoreSearch: true });
-          if (!hit) {
-            await cache.add(url);
-          }
-        } catch (err) {}
-      })
-    );
-    await delayMs(200);
-  }
+  let index = 0;
+  const workerCount = Math.min(concurrency, queue.length);
+  const workers = Array.from({ length: workerCount }, async () => {
+    while (index < queue.length) {
+      const url = queue[index++];
+      try {
+        await cache.add(url);
+      } catch (err) {}
+    }
+  });
+  await Promise.all(workers);
 }
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(
-    caches.open(CACHE_NAME).then(async (cache) => {
-      await Promise.all(
-        CORE_ASSETS.map((url) => cache.add(url).catch(() => {}))
-      );
-    })
-  );
+  e.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await precachePool(cache, CORE_ASSETS, 16);
+    await precachePool(cache, EXTRA_ASSETS, 16);
+  })());
   self.skipWaiting();
 });
 
@@ -220,7 +243,6 @@ self.addEventListener('activate', (e) => {
     const keys = await caches.keys();
     await Promise.all(keys.map(k => k !== CACHE_NAME ? caches.delete(k) : null));
     await self.clients.claim();
-    await precacheExtrasSlowly().catch(() => {});   
   })());
 });
 
@@ -273,26 +295,26 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-if (url.origin === self.location.origin && /\.(js|css|html)$/.test(url.pathname)) {
-  e.respondWith(
-    fetchWithTimeout(e.request, 5000)  
-      .then((res) => {
-        if (res && res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(e.request, copy));
-        }
-        return res;
-      })
-      .catch(async () => {
-        const exact = await caches.match(e.request);
-        if (exact) return exact;
-        const loose = await caches.match(e.request, { ignoreSearch: true });
-        if (loose) return loose;
-        return new Response('', { status: 504, statusText: 'Offline' });
-      })
-  );
-  return;
-}
+  if (url.origin === self.location.origin && /\.(js|css|html)$/.test(url.pathname)) {
+    e.respondWith(
+      fetchWithTimeout(e.request, 5000)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(e.request, copy));
+          }
+          return res;
+        })
+        .catch(async () => {
+          const exact = await caches.match(e.request);
+          if (exact) return exact;
+          const loose = await caches.match(e.request, { ignoreSearch: true });
+          if (loose) return loose;
+          return new Response('', { status: 504, statusText: 'Offline' });
+        })
+    );
+    return;
+  }
 
   e.respondWith(
     caches.match(e.request, { ignoreSearch: true }).then(async (cachedResponse) => {
