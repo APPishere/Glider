@@ -149,38 +149,38 @@ function checkMpSuspension() {
 }
 
 const MP_BANNERS = [
-  { id: 'default', name: 'DEFAULT', src: 'gliderdefaultbanner.png', color: '#00f0ff' },
-  { id: 'block', name: 'BLOCK', src: 'blockBanner.png', color: '#f1c40f' },
-  { id: 'piggy', name: 'CASH GRAB', src: 'pigbanner.png', color: '#ffa0b8' },
-  { id: 'moon', name: 'LUNAR SURFACE', src: 'moonbanner.png', color: '#888888' },
-  { id: 'fish', name: 'FISH', src: 'fishbanner.png', color: '#EE844C' },
-  { id: 'akane_banner', name: 'AKANE BANNER', src: 'akane.png', color: '#14098b' },
-  { id: 'victorius', name: 'VICTORIOUS', src: 'victoriusBanner.png', color: '#ca8aff', greatestGliderOnly: true },
-  { id: 'aphelion_apex_banner', name: 'APHELION APEX', src: 'aphelionapexname.png', color: '#a020f0', devOnly: true },
-  { id: 'dev_tools_banner', name: 'DEV TOOLS', src: 'devtoolsonly.png', color: '#ff4444', devOnly: true }
+  { id: 'default', name: 'DEFAULT', src: 'assets/img/gliderdefaultbanner.png', color: '#00f0ff' },
+  { id: 'block', name: 'BLOCK', src: 'assets/img/blockBanner.png', color: '#f1c40f' },
+  { id: 'piggy', name: 'CASH GRAB', src: 'assets/img/pigbanner.png', color: '#ffa0b8' },
+  { id: 'moon', name: 'LUNAR SURFACE', src: 'assets/img/moonbanner.png', color: '#888888' },
+  { id: 'fish', name: 'FISH', src: 'assets/img/fishbanner.png', color: '#EE844C' },
+  { id: 'akane_banner', name: 'AKANE BANNER', src: 'assets/img/akane.png', color: '#14098b' },
+  { id: 'victorius', name: 'VICTORIOUS', src: 'assets/img/victoriusBanner.png', color: '#ca8aff', greatestGliderOnly: true },
+  { id: 'aphelion_apex_banner', name: 'APHELION APEX', src: 'assets/img/aphelionapexname.png', color: '#a020f0', devOnly: true },
+  { id: 'dev_tools_banner', name: 'DEV TOOLS', src: 'assets/img/devtoolsonly.png', color: '#ff4444', devOnly: true }
 ];
 
 const MP_PFPS = [
-  { id: 'default', name: 'NO PFP', src: 'nopfpequiped.png' },
-  { id: 'boat', name: 'BOAT', src: 'boatPFP.png' },
-  { id: 'glider_rgba', name: 'GLIDER RGBA', src: 'gliderPFPrga.png', hasColorPicker: true },
-  { id: 'rgb_glider_64', name: 'GLIDER 64 RGBA', src: 'RGBglider64PFP.png', hasColorPicker: true },
-  { id: 'victorius', name: 'VICTORIOUS', src: 'victoriusPFP.png', greatestGliderOnly: true },
-  { id: 'emptypfp', name: 'EMPTY PFP', src: 'emptypfp.png' },
-  { id: 'kraken', name: 'KRAKEN', src: 'krakenPFP.png' },
-  { id: 'waves', name: 'WAVES', src: 'wavesPFP.png' },
-  { id: 'gliderInAir_rgba', name: 'GLIDER IN AIR', src: 'gliderinair.png', hasColorPicker: true },
-  { id: 'susguy', name: 'SUS GUY', src: 'susguyPFP.png' },
-  { id: 'meatycrimson', name: 'MEATY CRIMSON', src: 'MeatyCrismson.png' },
-  { id: 'mobile_port', name: 'MOBILE PORT', src: 'mobilePortPFP.png' },
-  { id: 'deterious_mind', name: 'DETERIOUS MIND', src: 'deterious mind.png' },
-  { id: 'big_blue_heart', name: 'BIG BLUE HEART', src: 'bigblueheart.png' },
-  { id: 'akane_pfp', name: 'AKANE PFP', src: 'akanePFP.png' },
-  { id: 'tristar', name: 'TRISTAR', src: 'TriStar.png' },
-  { id: 'artist1', name: 'ARTIST 1', src: 'artistpfp1.png', devOnly: true },
-  { id: 'artist2', name: 'ARTIST 2', src: 'artistpfp2.png', devOnly: true },
-  { id: 'apex_logo', name: 'APEX LOGO', src: 'aphelionapexlogo.png', devOnly: true },
-  { id: 'End', name: 'End', src: 'thatsallfools.png' },
+  { id: 'default', name: 'NO PFP', src: 'assets/img/nopfpequiped.png' },
+  { id: 'boat', name: 'BOAT', src: 'assets/img/boatPFP.png' },
+  { id: 'glider_rgba', name: 'GLIDER RGBA', src: 'assets/img/gliderPFPrga.png', hasColorPicker: true },
+  { id: 'rgb_glider_64', name: 'GLIDER 64 RGBA', src: 'assets/img/RGBglider64PFP.png', hasColorPicker: true },
+  { id: 'victorius', name: 'VICTORIOUS', src: 'assets/img/victoriusPFP.png', greatestGliderOnly: true },
+  { id: 'emptypfp', name: 'EMPTY PFP', src: 'assets/img/emptypfp.png' },
+  { id: 'kraken', name: 'KRAKEN', src: 'assets/img/krakenPFP.png' },
+  { id: 'waves', name: 'WAVES', src: 'assets/img/wavesPFP.png' },
+  { id: 'gliderInAir_rgba', name: 'GLIDER IN AIR', src: 'assets/img/gliderinair.png', hasColorPicker: true },
+  { id: 'susguy', name: 'SUS GUY', src: 'assets/img/susguyPFP.png' },
+  { id: 'meatycrimson', name: 'MEATY CRIMSON', src: 'assets/img/MeatyCrismson.png' },
+  { id: 'mobile_port', name: 'MOBILE PORT', src: 'assets/img/mobilePortPFP.png' },
+  { id: 'deterious_mind', name: 'DETERIOUS MIND', src: 'assets/img/deterious mind.png' },
+  { id: 'big_blue_heart', name: 'BIG BLUE HEART', src: 'assets/img/bigblueheart.png' },
+  { id: 'akane_pfp', name: 'AKANE PFP', src: 'assets/img/akanePFP.png' },
+  { id: 'tristar', name: 'TRISTAR', src: 'assets/img/TriStar.png' },
+  { id: 'artist1', name: 'ARTIST 1', src: 'assets/img/artistpfp1.png', devOnly: true },
+  { id: 'artist2', name: 'ARTIST 2', src: 'assets/img/artistpfp2.png', devOnly: true },
+  { id: 'apex_logo', name: 'APEX LOGO', src: 'assets/img/aphelionapexlogo.png', devOnly: true },
+  { id: 'End', name: 'End', src: 'assets/img/thatsallfools.png' },
 ];
 
 function isGreatestGliderUnlocked() {
@@ -201,7 +201,7 @@ function sanitizeMpProfile(p) {
   const bDef = MP_BANNERS.find(x => x.id === p.banner);
   return {
     name,
-    pfp: pDef ? pDef.src : 'nopfpequiped.png',
+    pfp: pDef ? pDef.src : 'assets/img/nopfpequiped.png',
     banner: bDef ? bDef.id : 'default',
     pfpColor: /^#[0-9a-fA-F]{6}$/.test(p.pfpColor) ? p.pfpColor : '#00f0ff'
   };
@@ -209,20 +209,20 @@ function sanitizeMpProfile(p) {
 
 function getLocalProfile() {
   const name = (localStorage.getItem('glider_profile_name') || 'PILOT').replace(/[^a-zA-Z0-9_ -]/g, '').trim().substring(0, 16) || 'PILOT';
-  let pfp = localStorage.getItem('glider_profile_pfp') || 'nopfpequiped.png';
+  let pfp = localStorage.getItem('glider_profile_pfp') || 'assets/img/nopfpequiped.png';
   let banner = localStorage.getItem('glider_profile_banner') || 'default';
   const pfpColor = localStorage.getItem('glider_profile_pfp_color') || '#00f0ff';
   const bDef = MP_BANNERS.find(b => b.id === banner);
   if (!bDef || (bDef.devOnly && !isDevToolsActive()) || (bDef.greatestGliderOnly && !isGreatestGliderUnlocked())) banner = 'default';
   const pDef = MP_PFPS.find(p => p.src === pfp);
-  if (!pDef || (pDef.devOnly && !isDevToolsActive()) || (pDef.greatestGliderOnly && !isGreatestGliderUnlocked())) pfp = 'nopfpequiped.png';
+  if (!pDef || (pDef.devOnly && !isDevToolsActive()) || (pDef.greatestGliderOnly && !isGreatestGliderUnlocked())) pfp = 'assets/img/nopfpequiped.png';
   return { name, pfp, banner, pfpColor };
 }
 
 function saveLocalProfile(name, pfp, banner, pfpColor) {
   const cleanName = String(name || 'PILOT').replace(/[^a-zA-Z0-9_ -]/g, '').trim().substring(0, 16) || 'PILOT';
   localStorage.setItem('glider_profile_name', cleanName);
-  localStorage.setItem('glider_profile_pfp', pfp || 'nopfpequiped.png');
+  localStorage.setItem('glider_profile_pfp', pfp || 'assets/img/nopfpequiped.png');
   localStorage.setItem('glider_profile_banner', banner || 'default');
   if (pfpColor) {
     localStorage.setItem('glider_profile_pfp_color', pfpColor);
@@ -251,7 +251,7 @@ function saveLocalProfile(name, pfp, banner, pfpColor) {
 function updateProfileCardElements() {
   const prof = getLocalProfile();
   const bannerDef = MP_BANNERS.find(b => b.id === prof.banner) || MP_BANNERS[0];
-  const pfpSrc = prof.pfp || 'nopfpequiped.png';
+  const pfpSrc = prof.pfp || 'assets/img/nopfpequiped.png';
 
   document.querySelectorAll('.mp-profile-card').forEach(card => {
     card.style.backgroundImage = 'url(' + bannerDef.src + ')';
@@ -280,7 +280,7 @@ function updateProfileCardElements() {
 }
 
 let profileEditCurrentColor = '#00F0FF';
-let profileEditCurrentPfp = 'nopfpequiped.png';
+let profileEditCurrentPfp = 'assets/img/nopfpequiped.png';
 let profileEditCurrentBanner = 'default';
 
 function openProfileEditModal() {
@@ -288,7 +288,7 @@ function openProfileEditModal() {
   if (!modal) return;
   const prof = getLocalProfile();
   profileEditCurrentColor = prof.pfpColor || '#00F0FF';
-  profileEditCurrentPfp = prof.pfp || 'nopfpequiped.png';
+  profileEditCurrentPfp = prof.pfp || 'assets/img/nopfpequiped.png';
   profileEditCurrentBanner = prof.banner || 'default';
 
   const inputName = document.getElementById('profile-edit-name-input');
@@ -1574,7 +1574,7 @@ function showMultiplayerLoadingScreen() {
   overlay.innerHTML = `
     <div style="width:40%;min-width:280px;height:100%;background:linear-gradient(90deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.82) 45%, rgba(0, 0, 0, 0.45) 85%, transparent 100%);display:flex;flex-direction:column;justify-content:space-between;padding:40px 36px;box-sizing:border-box;pointer-events:auto;">
       <div style="display:flex;flex-direction:column;align-items:flex-start;">
-        <img src="${(localStorage.getItem('glider_soundtrack_disc') === 'g64') ? 'gliderfonthting2.png' : 'gliderfontthing.png'}" alt="GLIDER" style="max-width:320px;width:100%;height:auto;display:block;filter:drop-shadow(0 4px 14px rgba(0, 0, 0, 0.95));">
+        <img src="${(localStorage.getItem('glider_soundtrack_disc') === 'g64') ? 'assets/img/gliderfonthting2.png' : 'assets/img/gliderfontthing.png'}" alt="GLIDER" style="max-width:320px;width:100%;height:auto;display:block;filter:drop-shadow(0 4px 14px rgba(0, 0, 0, 0.95));">
         <div style="font-size:14px;letter-spacing:1.5px;line-height:1.6;color:var(--mono-90);text-transform:uppercase;text-shadow:0 2px 8px rgba(0, 0, 0, 0.95);margin-top:28px;">
           ${randomMsg}
         </div>
@@ -2653,7 +2653,7 @@ function renderMultiplayerLobby() {
       card.className = 'mp-slot-card ' + (p ? 'occupied' : 'empty');
 
       if (p) {
-        const prof = p.profile || { name: 'PILOT', pfp: 'nopfpequiped.png', banner: 'default' };
+        const prof = p.profile || { name: 'PILOT', pfp: 'assets/img/nopfpequiped.png', banner: 'default' };
         const bDef = MP_BANNERS.find(b => b.id === prof.banner) || MP_BANNERS[0];
         const drone = GHOST_SKINS.find(d => d.id === p.droneSkinId) || GHOST_SKINS[0];
         const isMe = mpPeer && p.id === mpPeer.id;
@@ -2667,7 +2667,7 @@ function renderMultiplayerLobby() {
 
         card.innerHTML = `
           <div style="display: flex; align-items: flex-start; gap: 12px; width: 100%; padding: 4px 6px; box-sizing: border-box;">
-            <img src="${prof.pfp || 'nopfpequiped.png'}" style="width: 48px; height: 48px; aspect-ratio: 1 / 1; border-radius: 4px; object-fit: contain; background: ${(MP_PFPS.find(p => p.src === prof.pfp)?.hasColorPicker) ? (prof.pfpColor || '#00f0ff') : 'rgba(0,0,0,0.55)'}; flex-shrink: 0; box-shadow: 0 2px 8px rgba(0,0,0,0.8);">
+            <img src="${prof.pfp || 'assets/img/nopfpequiped.png'}" style="width: 48px; height: 48px; aspect-ratio: 1 / 1; border-radius: 4px; object-fit: contain; background: ${(MP_PFPS.find(p => p.src === prof.pfp)?.hasColorPicker) ? (prof.pfpColor || '#00f0ff') : 'rgba(0,0,0,0.55)'}; flex-shrink: 0; box-shadow: 0 2px 8px rgba(0,0,0,0.8);">
             <div style="flex: 1; text-align: left; min-width: 0;">
               <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
                 <span style="font-size: 13px; font-weight: 900; letter-spacing: 1.5px; color: #ffffff; text-shadow: 0 0 8px rgba(0,0,0,0.95), 0 2px 4px rgba(0,0,0,0.9); text-transform: uppercase;">${prof.name}</span>
@@ -3050,23 +3050,23 @@ function openMultiplayerTrackModal() {
   }
 
   const coursesList = [
-    { id: 'canyon', name: 'MOUNTAIN CANYONS', img: 'canyon.png', subs: ['A', 'B', 'C', 'D'] },
-    { id: 'islands', name: 'SKY ISLANDS', img: 'islands.png', subs: ['A', 'B', 'C'] },
-    { id: 'coastal', name: 'COASTAL CLIFFS', img: 'cliffs.png', subs: ['A', 'B', 'C'] },
-    { id: 'volcano', name: 'VOLCANIC ISLAND', img: 'volcanomap.png', subs: ['A', 'B', 'C'] },
-    { id: 'glacial', name: 'GLACIAL PEAKS', img: 'glacial.png', subs: ['A', 'B', 'C'] },
-    { id: 'moon', name: 'THE MOON', img: 'moon.png', subs: ['A', 'B', 'C', 'D'] }
+    { id: 'canyon', name: 'MOUNTAIN CANYONS', img: 'assets/img/canyon.png', subs: ['A', 'B', 'C', 'D'] },
+    { id: 'islands', name: 'SKY ISLANDS', img: 'assets/img/islands.png', subs: ['A', 'B', 'C'] },
+    { id: 'coastal', name: 'COASTAL CLIFFS', img: 'assets/img/cliffs.png', subs: ['A', 'B', 'C'] },
+    { id: 'volcano', name: 'VOLCANIC ISLAND', img: 'assets/img/volcanomap.png', subs: ['A', 'B', 'C'] },
+    { id: 'glacial', name: 'GLACIAL PEAKS', img: 'assets/img/glacial.png', subs: ['A', 'B', 'C'] },
+    { id: 'moon', name: 'THE MOON', img: 'assets/img/moon.png', subs: ['A', 'B', 'C', 'D'] }
   ];
 
   const cupsList = (typeof GRAND_PRIX_CUPS !== 'undefined') ? [...GRAND_PRIX_CUPS] : [
-    { id: 'sunrise', name: 'Sunrise Cup', image: 'sunrisecup.png', tier: 'Rookie / Cruising', races: [{ courseId: 'canyon', subtrack: 'A' }] },
-    { id: 'ember', name: 'Ember Cup', image: 'embercup.png', tier: 'Rookie / Alien', races: [{ courseId: 'volcano', subtrack: 'A' }] },
-    { id: 'gale', name: 'Gale Cup', image: 'galecup.png', tier: 'Pro / Sinks', races: [{ courseId: 'canyon', subtrack: 'B' }] },
-    { id: 'aether', name: 'Aether Cup', image: 'aethercup.png', tier: 'Pro / Endurance', races: [{ courseId: 'volcano', subtrack: 'B' }] },
-    { id: 'odyssey', name: 'Odyssey Cup', image: 'odysseycup.png', tier: 'Master / Marathon', races: [{ courseId: 'canyon', subtrack: 'C' }] },
-    { id: 'aphelion', name: 'Aphelion Cup', image: 'aphelioncup.png', tier: 'Aphelion / Finale', races: [{ courseId: 'volcano', subtrack: 'C' }] }
+    { id: 'sunrise', name: 'Sunrise Cup', image: 'assets/img/sunrisecup.png', tier: 'Rookie / Cruising', races: [{ courseId: 'canyon', subtrack: 'A' }] },
+    { id: 'ember', name: 'Ember Cup', image: 'assets/img/embercup.png', tier: 'Rookie / Alien', races: [{ courseId: 'volcano', subtrack: 'A' }] },
+    { id: 'gale', name: 'Gale Cup', image: 'assets/img/galecup.png', tier: 'Pro / Sinks', races: [{ courseId: 'canyon', subtrack: 'B' }] },
+    { id: 'aether', name: 'Aether Cup', image: 'assets/img/aethercup.png', tier: 'Pro / Endurance', races: [{ courseId: 'volcano', subtrack: 'B' }] },
+    { id: 'odyssey', name: 'Odyssey Cup', image: 'assets/img/odysseycup.png', tier: 'Master / Marathon', races: [{ courseId: 'canyon', subtrack: 'C' }] },
+    { id: 'aphelion', name: 'Aphelion Cup', image: 'assets/img/aphelioncup.png', tier: 'Aphelion / Finale', races: [{ courseId: 'volcano', subtrack: 'C' }] }
   ];
-  cupsList.push({ id: 'shuffle', name: 'Random Shuffle', image: 'randomshuffle.png', tier: '4 Random Tracks' });
+  cupsList.push({ id: 'shuffle', name: 'Random Shuffle', image: 'assets/img/randomshuffle.png', tier: '4 Random Tracks' });
 
   const MOD_DEFINITIONS = [
     { key: 'disableYaw', label: 'NO RUDDER YAW' },
@@ -3691,7 +3691,7 @@ function renderMatchOverview() {
   pList.sort((a, b) => (mpPlayerWins[b.id] || 0) - (mpPlayerWins[a.id] || 0));
 
   pList.forEach(p => {
-    const prof = p.profile || { name: 'PILOT', pfp: 'nopfpequiped.png', banner: 'default' };
+    const prof = p.profile || { name: 'PILOT', pfp: 'assets/img/nopfpequiped.png', banner: 'default' };
     const bDef = MP_BANNERS.find(b => b.id === prof.banner) || MP_BANNERS[0];
     const pfpDef = MP_PFPS.find(x => x.src === prof.pfp);
     const bgColor = (pfpDef && pfpDef.hasColorPicker) ? (prof.pfpColor || '#00f0ff') : 'rgba(0,0,0,0.55)';
@@ -3713,7 +3713,7 @@ function renderMatchOverview() {
 
     card.innerHTML = `
       <div style="display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1;">
-        <img src="${prof.pfp || 'nopfpequiped.png'}" style="width: 30px; height: 30px; border-radius: 4px; object-fit: contain; background: ${bgColor}; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,0.8);">
+        <img src="${prof.pfp || 'assets/img/nopfpequiped.png'}" style="width: 30px; height: 30px; border-radius: 4px; object-fit: contain; background: ${bgColor}; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,0.8);">
         <div style="min-width: 0; text-align: left; background: rgba(0, 0, 0, 0.65); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 3px; padding: 2px 7px;">
           <div style="font-size: 11px; font-weight: 900; letter-spacing: 1.2px; color: ${pilotColor}; text-shadow: 0 0 8px rgba(0,0,0,0.95), 0 2px 4px rgba(0,0,0,0.9); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
             ${prof.name} ${p.isHost ? '<span style="color: var(--gold); font-size: 8.5px; font-weight: 800;">★ HOST</span>' : ''} ${isMe ? '<span style="color: rgba(255,255,255,0.7); font-size: 8px;">(YOU)</span>' : ''}

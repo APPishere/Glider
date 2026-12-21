@@ -27,7 +27,6 @@
 </head>
 <body>
 
-<div id="rotate-device-overlay">ROTATE YOUR DEVICE</div>
 
 <div id="mp-room-trapezoid">
   <div id="mp-trapezoid-inner">
@@ -37,7 +36,7 @@
 
 <div id="mobile-controls-wrap">
   <button id="mobile-btn-yaw-l" class="mobile-ctrl-btn" data-label="Q" aria-label="Yaw Left (Q)">
-    <img id="mobile-img-yaw-l" src="rudderleft.png" alt="Yaw Left" draggable="false">
+    <img id="mobile-img-yaw-l" src="assets/img/rudderleft.png" alt="Yaw Left" draggable="false">
     <div class="ctrl-resize-handle" title="Resize">
       <svg viewBox="0 0 16 16" width="16" height="16">
         <path d="M16 2 L16 16 L2 16 Z" fill="rgba(0, 240, 255, 0.75)" stroke="#ffffff" stroke-width="1.2"/>
@@ -46,7 +45,7 @@
     </div>
   </button>
   <button id="mobile-btn-yaw-r" class="mobile-ctrl-btn" data-label="E" aria-label="Yaw Right (E)">
-    <img id="mobile-img-yaw-r" src="rudderRight.png" alt="Yaw Right" draggable="false">
+    <img id="mobile-img-yaw-r" src="assets/img/rudderRight.png" alt="Yaw Right" draggable="false">
     <div class="ctrl-resize-handle" title="Resize">
       <svg viewBox="0 0 16 16" width="16" height="16">
         <path d="M16 2 L16 16 L2 16 Z" fill="rgba(0, 240, 255, 0.75)" stroke="#ffffff" stroke-width="1.2"/>
@@ -55,7 +54,7 @@
     </div>
   </button>
   <button id="mobile-btn-brake" class="mobile-ctrl-btn" data-label="BRAKE" aria-label="Airbrake">
-    <img id="mobile-img-brake" src="breakbutton.png" alt="Airbrake" draggable="false">
+    <img id="mobile-img-brake" src="assets/img/breakbutton.png" alt="Airbrake" draggable="false">
     <div class="ctrl-resize-handle" title="Resize">
       <svg viewBox="0 0 16 16" width="16" height="16">
         <path d="M16 2 L16 16 L2 16 Z" fill="rgba(0, 240, 255, 0.75)" stroke="#ffffff" stroke-width="1.2"/>
@@ -64,7 +63,7 @@
     </div>
   </button>
   <button id="mobile-btn-roll" class="mobile-ctrl-btn" data-label="F" aria-label="Barrel Roll (F)">
-    <img id="mobile-img-roll" src="stuntsbutton.png" alt="Roll" draggable="false">
+    <img id="mobile-img-roll" src="assets/img/stuntsbutton.png" alt="Roll" draggable="false">
     <div class="ctrl-resize-handle" title="Resize">
       <svg viewBox="0 0 16 16" width="16" height="16">
         <path d="M16 2 L16 16 L2 16 Z" fill="rgba(0, 240, 255, 0.75)" stroke="#ffffff" stroke-width="1.2"/>
@@ -82,7 +81,7 @@
     </div>
   </div>
   <div id="mobile-dpad" class="mobile-ctrl-btn" aria-label="D-Pad Steering">
-    <img id="mobile-dpad-img" src="D-pad.png" alt="D-Pad" draggable="false">
+    <img id="mobile-dpad-img" src="assets/img/D-pad.png" alt="D-Pad" draggable="false">
     <div class="ctrl-resize-handle" title="Resize">
       <svg viewBox="0 0 16 16" width="16" height="16">
         <path d="M16 2 L16 16 L2 16 Z" fill="rgba(0, 240, 255, 0.75)" stroke="#ffffff" stroke-width="1.2"/>
@@ -92,6 +91,14 @@
   </div>
   <button id="mobile-btn-tactical" class="mobile-ctrl-btn" data-label="💬" aria-label="Match Overview & Reactions">
     <span style="font-size: 20px; line-height: 1; pointer-events: none;">💬</span>
+    <div class="ctrl-resize-handle" title="Resize">
+      <svg viewBox="0 0 16 16" width="16" height="16">
+        <path d="M16 2 L16 16 L2 16 Z" fill="rgba(0, 240, 255, 0.75)" stroke="#ffffff" stroke-width="1.2"/>
+        <path d="M4 16 L16 16 L16 4" fill="none" stroke="#00f0ff" stroke-width="2"/>
+      </svg>
+    </div>
+  </button>
+  <button id="mobile-btn-cam" class="mobile-ctrl-btn" data-label="CAM" aria-label="Toggle 3rd Person Camera">
     <div class="ctrl-resize-handle" title="Resize">
       <svg viewBox="0 0 16 16" width="16" height="16">
         <path d="M16 2 L16 16 L2 16 Z" fill="rgba(0, 240, 255, 0.75)" stroke="#ffffff" stroke-width="1.2"/>
@@ -116,7 +123,7 @@
 
 <div id="gp-finale-overlay">
   <div id="gp-finale-center">
-    <img id="gp-finale-trophy" src="Grandprixtrophy.png" alt="Grand Prix Trophy">
+    <img id="gp-finale-trophy" src="assets/img/Grandprixtrophy.png" alt="Grand Prix Trophy">
     <div id="gp-finale-stars">
       <div id="gp-star-1" class="gp-star-fly">★</div>
       <div id="gp-star-2" class="gp-star-fly">★</div>
@@ -127,8 +134,8 @@
 
 <div id="race-finish-banner">
   <div id="rfb-graphic-wrap">
-    <img id="rfb-banner-img" src="finishbanner.png" alt="Finish Banner">
-    <img id="rfb-text-img" src="finish.png" alt="FINISH!">
+    <img id="rfb-banner-img" src="assets/img/finishbanner.png" alt="Finish Banner">
+    <img id="rfb-text-img" src="assets/img/finish.png" alt="FINISH!">
   </div>
   <div id="rfb-place-container">
     <img id="rfb-place-img" src="" alt="Place" style="display: none;">
@@ -137,8 +144,8 @@
 </div>
 
 <div id="splash-intro">
-  <img id="splash-main-title" src="gliderfontthing.png" alt="GLIDER">
-  <img id="splash-logo" src="aphelionlogo.png" alt="Aphelion Logo">
+  <img id="splash-main-title" src="assets/img/gliderfontthing.png" alt="GLIDER">
+  <img id="splash-logo" src="assets/img/aphelionlogo.png" alt="Aphelion Logo">
   <div id="splash-prompt">PRESS ANY KEY OR CLICK TO START</div>
 </div>
 
@@ -146,7 +153,7 @@
 <div id="mp-floating-reactions-wrap"></div>
 
 <div id="unlocked-message-overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 700; display: none; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.82); pointer-events: none;">
-  <img id="unlocked-message-img" src="unlockedmessage.png" alt="IMPOSSIBLE DIFFICULTY UNLOCKED" style="max-width: 85%; max-height: 80%; object-fit: contain; filter: drop-shadow(0 0 26px rgba(202, 138, 255, 0.95));">
+  <img id="unlocked-message-img" src="assets/img/unlockedmessage.png" alt="IMPOSSIBLE DIFFICULTY UNLOCKED" style="max-width: 85%; max-height: 80%; object-fit: contain; filter: drop-shadow(0 0 26px rgba(202, 138, 255, 0.95));">
   <div id="unlocked-message-fallback" style="display: none; text-align: center; color: #ca8aff; font-family: inherit;">
     <div style="font-size: 32px; font-weight: 900; letter-spacing: 4px; text-transform: uppercase; text-shadow: 0 0 20px #ca8aff;">IMPOSSIBLE DIFFICULTY UNLOCKED</div>
     <div style="font-size: 13px; letter-spacing: 2px; color: #ffffff; margin-top: 12px; text-transform: uppercase;">Select Flight Track modal now features Impossible Bot!</div>
@@ -156,14 +163,14 @@
 <div id="jukebox-widget" title="Switch Soundtrack Disc">
   <div id="disc-carrier">
     <div id="disc-pill">DEFAULT OST</div>
-    <img id="disc-img" src="musicdiscdefault.png" alt="Music Disc" style="display: none;">
+    <img id="disc-img" src="assets/img/musicdiscdefault.png" alt="Music Disc" style="display: none;">
     <div id="disc-fallback"></div>
   </div>
-  <img id="jukebox-btn" src="jukebox.png" alt="Jukebox">
+  <img id="jukebox-btn" src="assets/img/jukebox.png" alt="Jukebox">
 </div>
 
 <div id="profile-card-desktop" class="mp-profile-card" title="Click to customize Pilot Profile">
-  <img class="mp-profile-pfp-img" src="nopfpequiped.png" alt="PFP">
+  <img class="mp-profile-pfp-img" src="assets/img/nopfpequiped.png" alt="PFP">
   <div class="mp-profile-name">PILOT</div>
 </div>
 
@@ -212,7 +219,7 @@
   <svg viewBox="0 0 24 24">
     <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
   </svg>
-  <img class="btn-notif-badge notif-badge-settings" src="Animatedexclamtion.gif" alt="!" style="display: none;">
+  <img class="btn-notif-badge notif-badge-settings" src="assets/img/Animatedexclamtion.gif" alt="!" style="display: none;">
 </button>
 
 <div id="settings-overlay" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 560; display: none; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(4px);">
@@ -283,6 +290,14 @@
             <button class="mono-btn mp-emoji-toggle-btn" data-mp-emoji="off">OFF</button>
           </div>
         </div>
+
+        <div class="control-toggle-box mobile-only-setting" style="margin-bottom: 0;">
+          <div class="control-toggle-label">CAM BUTTON</div>
+          <div class="row-group" style="width: auto; margin-bottom: 0;">
+            <button class="mono-btn cam-btn-toggle-btn active" data-cam-btn="on">ON</button>
+            <button class="mono-btn cam-btn-toggle-btn" data-cam-btn="off">OFF</button>
+          </div>
+        </div>
       </div>
 
       <div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 6px;">
@@ -331,8 +346,8 @@
     </div>
   </div>
 
-  <img id="settings-pumpkin-prop" src="pumpkin.png" alt="Pumpkin" title="Seasonal Pumpkin" style="position: absolute; bottom: 20px; left: 24px; width: 44px; height: 44px; image-rendering: pixelated; cursor: pointer; transition: transform 0.15s ease; z-index: 565; display: none;">
-  <img id="settings-pumpkin-decoy" src="pumpkin.png"  alt="Pumpkin" title="Seasonal Pumpkin" style="position: absolute; bottom: 20px; right: 24px; width: 44px; height: 44px; image-rendering: pixelated; cursor: pointer; transition: transform 0.15s ease; z-index: 565; display: none;">
+  <img id="settings-pumpkin-prop" src="assets/img/pumpkin.png" alt="Pumpkin" title="Seasonal Pumpkin" style="position: absolute; bottom: 20px; left: 24px; width: 44px; height: 44px; image-rendering: pixelated; cursor: pointer; transition: transform 0.15s ease; z-index: 565; display: none;">
+  <img id="settings-pumpkin-decoy" src="assets/img/pumpkin.png"  alt="Pumpkin" title="Seasonal Pumpkin" style="position: absolute; bottom: 20px; right: 24px; width: 44px; height: 44px; image-rendering: pixelated; cursor: pointer; transition: transform 0.15s ease; z-index: 565; display: none;">
 </div>
 
 <div id="keybind-modal-overlay" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 570; display: none; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.88); backdrop-filter: blur(5px);">
@@ -360,21 +375,21 @@
 
 <div id="merry-christmas-banner">Merry Christmas<div id="xmas-banner-bubble" class="banner-bubble xmas">tap me</div></div>
 
-<div id="merry-christmas-decor-wrap" style="position: fixed; inset: 0; pointer-events: none; z-index: 55; display: none;">
+<div id="merry-christmas-decor-wrap" style="position: fixed; inset: 0; pointer-events: none; z-index: 48; display: none;">  
   <div class="xmas-lights"></div>
   <div class="xmas-decor xmas-decor-left">🎄</div>
   <div class="xmas-decor xmas-decor-right">⛄</div>
 </div>
 
 <div id="halloween-decor-wrap" style="position: fixed; inset: 0; pointer-events: none; z-index: 55; display: none;">
-  <img src="cornercobweb.png" alt="Cobweb" class="hw-decor hw-corner-web left" style="position: absolute; top: 0; left: 0; width: 180px; height: auto; image-rendering: pixelated; opacity: 0.82; filter: drop-shadow(0 0 8px rgba(0,0,0,0.9));">
-  <img src="cornercobweb.png" alt="Cobweb" class="hw-decor hw-corner-web right" style="position: absolute; top: 0; right: 0; width: 180px; height: auto; transform: scaleX(-1); image-rendering: pixelated; opacity: 0.82; filter: drop-shadow(0 0 8px rgba(0,0,0,0.9));">
-  <img src="bigcobweb.png" alt="Big Cobweb" class="hw-decor hw-big-web" style="position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 135px; height: auto; image-rendering: pixelated; opacity: 0.50; filter: drop-shadow(0 0 10px rgba(0,0,0,0.95));">
-  <img src="halloweenfence.png"  alt="Spooky Fence" class="hw-decor hw-fence-left" style="position: absolute; bottom: 0; left: -10px; width: 280px; max-width: 32vw; height: auto; image-rendering: pixelated; opacity: 0.95; filter: drop-shadow(0 -5px 12px rgba(0,0,0,0.95));">
-  <img src="halloweenfence2.png" alt="Spooky Fence" class="hw-decor hw-fence-right" style="position: absolute; bottom: 0; right: -10px; width: 280px; max-width: 32vw; height: auto; image-rendering: pixelated; opacity: 0.95; filter: drop-shadow(0 -5px 12px rgba(0,0,0,0.95));">
+  <img src="assets/img/cornercobweb.png" alt="Cobweb" class="hw-decor hw-corner-web left" style="position: absolute; top: 0; left: 0; width: 180px; height: auto; image-rendering: pixelated; opacity: 0.82; filter: drop-shadow(0 0 8px rgba(0,0,0,0.9));">
+  <img src="assets/img/cornercobweb.png" alt="Cobweb" class="hw-decor hw-corner-web right" style="position: absolute; top: 0; right: 0; width: 180px; height: auto; transform: scaleX(-1); image-rendering: pixelated; opacity: 0.82; filter: drop-shadow(0 0 8px rgba(0,0,0,0.9));">
+  <img src="assets/img/bigcobweb.png" alt="Big Cobweb" class="hw-decor hw-big-web" style="position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 135px; height: auto; image-rendering: pixelated; opacity: 0.50; filter: drop-shadow(0 0 10px rgba(0,0,0,0.95));">
+  <img src="assets/img/halloweenfence.png"  alt="Spooky Fence" class="hw-decor hw-fence-left" style="position: absolute; bottom: 0; left: -10px; width: 280px; max-width: 32vw; height: auto; image-rendering: pixelated; opacity: 0.95; filter: drop-shadow(0 -5px 12px rgba(0,0,0,0.95));">
+  <img src="assets/img/halloweenfence2.png" alt="Spooky Fence" class="hw-decor hw-fence-right" style="position: absolute; bottom: 0; right: -10px; width: 280px; max-width: 32vw; height: auto; image-rendering: pixelated; opacity: 0.95; filter: drop-shadow(0 -5px 12px rgba(0,0,0,0.95));">
 </div>
 
-<img id="dev-filter-overlay" src="filter.png" alt="Dev Tools Filter">
+<img id="dev-filter-overlay" src="assets/img/filter.png" alt="Dev Tools Filter">
 <div id="save-transfer-overlay" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 550; display: none; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(4px);">
   <div class="menu-screen" style="position: relative; top: auto; left: auto; transform: none; width: 92%; max-width: 580px; z-index: 551;">
     <div class="menu-title" id="save-modal-title">SAVE TRANSFER</div>
@@ -405,7 +420,7 @@
   </div>
 
   <div id="volcano-event-warning">
-    <img src="upcomingevent.gif" alt="UPCOMING EVENT WARNING">
+    <img src="assets/img/upcomingevent.gif" alt="UPCOMING EVENT WARNING">
   </div>
 
   <div id="weather-badge">
@@ -434,7 +449,7 @@
 
 <div id="screen-start-mobile" class="menu-screen ss-main-menu hidden">
 <div class="ss-top-left">
-  <img src="gliderfontthing.png" alt="Glider Logo" class="ss-main-logo">
+  <img src="assets/img/gliderfontthing.png" alt="Glider Logo" class="ss-main-logo">
   <div class="ss-tip-box instructions" style="margin-left: 0;"></div>
 </div>
 
@@ -443,7 +458,7 @@
       <div class="ss-dock-left">
         <button class="mono-btn ss-btn-primary" id="btn-start-play">PLAY</button>
         <button class="mono-btn ss-dock-btn" id="btn-start-multiplayer" style="font-size: 13px !important; padding: 10px 22px !important; border-color: var(--cyan); color: var(--cyan);">MULTIPLAYER</button>
-        <button class="mono-btn ss-dock-btn" id="btn-start-shop" style="font-size: 13px !important; padding: 10px 22px !important;">SHOP<img class="btn-notif-badge notif-badge-shop" src="Animatedexclamtion.gif" alt="!" style="display: none;"></button>
+        <button class="mono-btn ss-dock-btn" id="btn-start-shop" style="font-size: 13px !important; padding: 10px 22px !important;">SHOP<img class="btn-notif-badge notif-badge-shop" src="assets/img/Animatedexclamtion.gif" alt="!" style="display: none;"></button>
       </div>
 
     <div class="ss-dock-center">
@@ -461,7 +476,7 @@
 <div id="desktop-dashboard" class="desktop-layout" style="display: none;">
   <aside id="dash-col-nav">
     <div class="dash-nav-header">
-  <img src="gliderfontthing.png" alt="Glider Logo" class="dash-logo">
+  <img src="assets/img/gliderfontthing.png" alt="Glider Logo" class="dash-logo">
   <div class="instructions dash-instructions"></div>
 </div>
 
@@ -481,17 +496,17 @@
       <button class="dash-nav-btn" id="dash-nav-challenge" data-cat="challenge">
         <span class="dash-nav-bullet"></span>
         <span class="dash-nav-label">DAILY CHALLENGE</span>
-        <img class="btn-notif-badge notif-badge-challenge" src="Animatedexclamtion.gif" alt="!" style="display: none;">
+        <img class="btn-notif-badge notif-badge-challenge" src="assets/img/Animatedexclamtion.gif" alt="!" style="display: none;">
       </button>
       <button class="dash-nav-btn" id="dash-nav-shop" data-cat="shop">
         <span class="dash-nav-bullet"></span>
         <span class="dash-nav-label">SHOP</span>
-        <img class="btn-notif-badge notif-badge-shop" src="Animatedexclamtion.gif" alt="!" style="display: none;">
+        <img class="btn-notif-badge notif-badge-shop" src="assets/img/Animatedexclamtion.gif" alt="!" style="display: none;">
       </button>
       <button class="dash-nav-btn" id="dash-nav-settings" data-cat="settings">
         <span class="dash-nav-bullet"></span>
         <span class="dash-nav-label">SETTINGS</span>
-        <img class="btn-notif-badge notif-badge-settings" src="Animatedexclamtion.gif" alt="!" style="display: none;">
+        <img class="btn-notif-badge notif-badge-settings" src="assets/img/Animatedexclamtion.gif" alt="!" style="display: none;">
       </button>
     </nav>
 
@@ -509,17 +524,17 @@
   <section id="dash-col-middle" class="hidden" style="display: none;">
     <div class="dash-mid-panel hidden" id="dash-mid-single">
       <div class="dash-panel-header">
-        <img src="singletrack.png" alt="Single Track" style="max-height: 90px; width: auto; object-fit: contain; display: block; margin: 0 auto; pointer-events: none;">
+        <img src="assets/img/singletrack.png" alt="Single Track" style="max-height: 90px; width: auto; object-fit: contain; display: block; margin: 0 auto; pointer-events: none;">
         
         <div class="menu-subtitle">CHOOSE MAP</div>
       </div>
       <div class="track-list" id="single-track-list-dt" style="max-height: 72vh;">
-        <div class="track-opt active" data-course="canyon"><div><img src="canyon.png" class="track-name"><div class="track-desc">Expansive gorge cliffs.</div></div></div>
-        <div class="track-opt" data-course="islands"><div><img src="islands.png" class="track-name"><div class="track-desc">Floating stone ruins.</div></div></div>
-        <div class="track-opt" data-course="coastal"><div><img src="cliffs.png" class="track-name"><div class="track-desc">Oceanic mountain fjords.</div></div></div>
-        <div class="track-opt" data-course="volcano"><div><img src="volcanomap.png" class="track-name"><div class="track-desc">Volcanic storm archipelago.</div></div></div>
-        <div class="track-opt" data-course="glacial"><div><img src="glacial.png" class="track-name"><div class="track-desc">Frozen alpine tundra.</div></div></div>
-        <div class="track-opt" data-course="moon"><div><img src="moon.png" class="track-name"><div class="track-desc">Vacuum, Space, Apollo 11.</div></div></div>
+        <div class="track-opt active" data-course="canyon"><div><img src="assets/img/canyon.png" class="track-name"><div class="track-desc">Expansive gorge cliffs.</div></div></div>
+        <div class="track-opt" data-course="islands"><div><img src="assets/img/islands.png" class="track-name"><div class="track-desc">Floating stone ruins.</div></div></div>
+        <div class="track-opt" data-course="coastal"><div><img src="assets/img/cliffs.png" class="track-name"><div class="track-desc">Oceanic mountain fjords.</div></div></div>
+        <div class="track-opt" data-course="volcano"><div><img src="assets/img/volcanomap.png" class="track-name"><div class="track-desc">Volcanic storm archipelago.</div></div></div>
+        <div class="track-opt" data-course="glacial"><div><img src="assets/img/glacial.png" class="track-name"><div class="track-desc">Frozen alpine tundra.</div></div></div>
+        <div class="track-opt" data-course="moon"><div><img src="assets/img/moon.png" class="track-name"><div class="track-desc">Vacuum, Space, Apollo 11.</div></div></div>
       </div>
     </div>
 
@@ -563,7 +578,7 @@
 
     <div class="dash-mid-panel hidden" id="dash-mid-challenge">
       <div class="dash-panel-header">
-        <img src="challenges.png" alt="Daily Challenges" style="max-height: 90px; width: auto; object-fit: contain; display: block; margin: 0 auto; pointer-events: none;">
+        <img src="assets/img/challenges.png" alt="Daily Challenges" style="max-height: 90px; width: auto; object-fit: contain; display: block; margin: 0 auto; pointer-events: none;">
         <div class="menu-subtitle">MUST complete the race to achive</div>
       </div>
       <div id="dash-challenge-card-wrap" style="width: 100%; display: flex; flex-direction: column; gap: 12px;"></div>
@@ -571,12 +586,12 @@
 
     <div class="dash-mid-panel hidden" id="dash-mid-gp">
       <div class="dash-panel-header">
-        <img src="grandprix.png" alt="GRAND PRIX" style="max-height: 90px; width: auto; object-fit: contain; display: block; margin: 0 auto; pointer-events: none;">
+        <img src="assets/img/grandprix.png" alt="GRAND PRIX" style="max-height: 90px; width: auto; object-fit: contain; display: block; margin: 0 auto; pointer-events: none;">
         <div class="menu-subtitle">CHOOSE CHAMPIONSHIP</div>
       </div>
       <div style="display: flex; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 12px; width: 100%;">
         <button class="mono-btn" id="btn-gp-shuffle-dt" style="padding: 6px 14px; border-color: var(--gold); color: var(--gold); display: flex; align-items: center; justify-content: center;">
-          <img src="randomshuffle.png" alt="RANDOM SHUFFLE" style="max-height: 20px; width: auto; pointer-events: none;">
+          <img src="assets/img/randomshuffle.png" alt="RANDOM SHUFFLE" style="max-height: 20px; width: auto; pointer-events: none;">
         </button>
         <div class="control-toggle-box" style="margin-bottom: 0; padding: 4px 10px; width: auto;">
           <div class="control-toggle-label" style="font-size: 9px; margin-right: 6px;">AI DIFFICULTY</div>
@@ -706,6 +721,11 @@
         </div>
       </div>
 
+      <div class="control-toggle-box" id="dash-tt-ghost-box" style="display: none; flex-direction: column; align-items: stretch; gap: 8px; margin-bottom: 12px;">
+        <div class="control-toggle-label">TIME TRIAL GHOST</div>
+        <div class="row-group tt-ghost-row" style="width: 100%; margin-bottom: 0; flex-wrap: wrap; justify-content: flex-start;"></div>
+      </div>
+
       <div class="track-list" id="dash-subtrack-list" style="margin-bottom: 14px; max-height: 48vh; width: 100%;">
         <div class="track-opt subtrack-opt active" data-sub="A">
           <div>
@@ -830,7 +850,7 @@
     <div class="menu-title" style="margin-bottom: 8px; font-size: 18px;">MULTIPLAYER</div>
     
     <div id="profile-card-mobile" class="mp-profile-card" title="Tap to customize profile">
-      <img class="mp-profile-pfp-img" src="nopfpequiped.png" alt="PFP">
+      <img class="mp-profile-pfp-img" src="assets/img/nopfpequiped.png" alt="PFP">
       <div class="mp-profile-name">PILOT</div>
     </div>
   </div>
@@ -886,40 +906,40 @@
 
   <div class="row-group" id="select-mode-toggle" style="margin-bottom: 12px;">
     <button class="mono-btn select-tab-btn active" id="btn-tab-single" style="padding: 6px 20px;">
-      <img src="singletrack.png" alt="SINGLE TRACK" style="max-height: 70px; width: auto; object-fit: contain; display: block; margin: 0 auto; pointer-events: none;">
+      <img src="assets/img/singletrack.png" alt="SINGLE TRACK" style="max-height: 70px; width: auto; object-fit: contain; display: block; margin: 0 auto; pointer-events: none;">
     </button>
     <button class="mono-btn select-tab-btn" id="btn-tab-gp" style="padding: 6px 20px;">
-      <img src="grandprix.png" alt="GRAND PRIX" style="max-height: 70px; width: auto; object-fit: contain; display: block; margin: 0 auto; pointer-events: none;">
+      <img src="assets/img/grandprix.png" alt="GRAND PRIX" style="max-height: 70px; width: auto; object-fit: contain; display: block; margin: 0 auto; pointer-events: none;">
     </button>
     <button class="mono-btn select-tab-btn" id="btn-tab-challenge" style="padding: 6px 20px;">
-      <img src="challenges.png" alt="GRAND PRIX" style="max-height: 70px; width: auto; object-fit: contain; display: block; margin: 0 auto; pointer-events: none;">
-      <img class="btn-notif-badge notif-badge-challenge" src="Animatedexclamtion.gif" alt="!" style="display: none;">
+      <img src="assets/img/challenges.png" alt="GRAND PRIX" style="max-height: 70px; width: auto; object-fit: contain; display: block; margin: 0 auto; pointer-events: none;">
+      <img class="btn-notif-badge notif-badge-challenge" src="assets/img/Animatedexclamtion.gif" alt="!" style="display: none;">
     </button>
   </div>
 
   <div class="course-grid-3x2" id="single-track-list">
     <div class="course-grid-card track-opt active" data-course="canyon">
-      <img src="canyon.png" alt="canyon">
+      <img src="assets/img/canyon.png" alt="canyon">
       <div class="course-grid-name">CANYON</div>
     </div>
     <div class="course-grid-card track-opt" data-course="islands">
-      <img src="islands.png" alt="island">
+      <img src="assets/img/islands.png" alt="island">
       <div class="course-grid-name">SKY ISLANDS</div>
     </div>
     <div class="course-grid-card track-opt" data-course="coastal">
-      <img src="cliffs.png" alt="cliff">
+      <img src="assets/img/cliffs.png" alt="cliff">
       <div class="course-grid-name">COASTAL CLIFFS</div>
     </div>
     <div class="course-grid-card track-opt" data-course="volcano">
-      <img src="volcanomap.png" alt="volcano">
+      <img src="assets/img/volcanomap.png" alt="volcano">
       <div class="course-grid-name">VOLCANO</div>
     </div>
     <div class="course-grid-card track-opt" data-course="glacial">
-      <img src="glacial.png" alt="glacial">
+      <img src="assets/img/glacial.png" alt="glacial">
       <div class="course-grid-name">GLACIAL PEAKS</div>
     </div>
     <div class="course-grid-card track-opt" data-course="moon">
-      <img src="moon.png" alt="moon">
+      <img src="assets/img/moon.png" alt="moon">
       <div class="course-grid-name">THE MOON</div>
     </div>
   </div>
@@ -929,7 +949,7 @@
 
     <div style="display: flex; gap: 12px; align-items: center; width: 100%; justify-content: space-between; margin-top: 4px; flex-wrap: wrap;">
       <button class="mono-btn" id="btn-gp-shuffle" style="padding: 5px 14px; border-color: var(--gold); color: var(--gold); display: flex; align-items: center; justify-content: center;">
-        <img src="randomshuffle.png" alt="RANDOM SHUFFLE" style="max-height: 22px; width: auto; object-fit: contain; display: block; pointer-events: none;">
+        <img src="assets/img/randomshuffle.png" alt="RANDOM SHUFFLE" style="max-height: 22px; width: auto; object-fit: contain; display: block; pointer-events: none;">
       </button>
 
       <div class="control-toggle-box" id="gp-diff-box" style="margin-bottom: 0; padding: 4px 12px; width: auto;">
@@ -969,7 +989,7 @@
     </div>
   </div>
 
-  <img src="shop.png" alt="shop" class="shop-screen" style="margin-bottom: 4px;">
+  <img src="assets/img/shop.png" alt="shop" class="shop-screen" style="margin-bottom: 4px;">
   <div class="menu-subtitle" style="margin-bottom: 8px;">All products are achiveable (i think)</div>
   <div id="shop-tv-container" class="shop-tv-corner"></div>
 
@@ -1024,6 +1044,11 @@
       <button class="mono-btn diff-btn" data-diff="hard">Insane</button>
       <button class="mono-btn diff-btn hidden" id="btn-diff-impossible" data-diff="impossible" style="color: #ca8aff; border-color: #ca8aff;">Impossible</button>
     </div>
+  </div>
+
+  <div class="control-toggle-box" id="tt-ghost-box" style="display: none; flex-direction: column; align-items: stretch; gap: 6px; margin-bottom: 12px;">
+    <div class="control-toggle-label">TIME TRIAL GHOST</div>
+    <div class="row-group tt-ghost-row" style="width: 100%; margin-bottom: 0; flex-wrap: wrap; justify-content: flex-start;"></div>
   </div>
 
   <div id="mode-desc" style="display: none;">RACE AI</div>
@@ -1158,7 +1183,7 @@
     <div style="flex: 0.8; min-width: 200px; display: flex; justify-content: center; align-items: center; padding: 4px; position: relative;">
       <canvas id="gp-trophy-canvas" width="240" height="200" style="width: 240px; height: 200px; display: block; position: absolute; inset: 0; pointer-events: none; z-index: 2;"></canvas>
       <div id="gp-summary-card-trophy-wrap" style="display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 1;">
-        <img id="gp-summary-trophy-img" src="Grandprixtrophy.png" alt="Trophy" style="max-height: 140px; width: auto; object-fit: contain; filter: drop-shadow(0 0 16px rgba(241, 196, 15, 0.5)); display: none;">
+        <img id="gp-summary-trophy-img" src="assets/img/Grandprixtrophy.png" alt="Trophy" style="max-height: 140px; width: auto; object-fit: contain; filter: drop-shadow(0 0 16px rgba(241, 196, 15, 0.5)); display: none;">
         <div id="gp-summary-stars-display" style="display: flex; gap: 6px; font-size: 26px; margin-top: 6px;"></div>
       </div>
     </div>
@@ -1172,7 +1197,7 @@
 </div>
 
 <div id="screen-pause" class="menu-screen hidden">
-  <img src="flightcontrols.png" alt="controls" class="menu-subtitle desktop-only-setting">
+  <img src="assets/img/flightcontrols.png" alt="controls" class="menu-subtitle desktop-only-setting">
 
   <div class="control-toggle-box desktop-only-setting">
     <div class="control-toggle-label">STEERING MODE</div>
@@ -1253,6 +1278,14 @@
     </div>
   </div>
 
+  <div class="control-toggle-box mobile-only-setting">
+    <div class="control-toggle-label">CAM BUTTON</div>
+    <div class="row-group" style="width: auto; margin-bottom: 0;">
+      <button class="mono-btn cam-btn-toggle-btn active" data-cam-btn="on">ON</button>
+      <button class="mono-btn cam-btn-toggle-btn" data-cam-btn="off">OFF</button>
+    </div>
+  </div>
+
   <div class="instructions desktop-only-setting" style="margin-bottom: 20px;">
     <b>WASD MODE:</b> W/S Pitch, D Left / A Right Bank, Q/E Rudder Yaw<br>
     <b>MOUSE ONLY:</b> Mause left / right / up /down to steer Q/E Rudder Yaw
@@ -1296,74 +1329,74 @@
     <div id="credits-scroll-content">
       <!-- Flying Logo -->
       <div class="credits-logo-wrap">
-        <img src="gliderfontthing.png" alt="GLIDER" class="credits-logo-img">
+        <img src="assets/img/gliderfontthing.png" alt="GLIDER" class="credits-logo-img">
       </div>
 
       <!-- CREATOR -->
       <div class="credits-entry">
-        <img src="gamedirector.png" alt="GAME DIRECTOR" class="credits-title-img">
-        <img src="theapp_herename.png" alt="theapp_here" class="credits-name-img">
+        <img src="assets/img/gamedirector.png" alt="GAME DIRECTOR" class="credits-title-img">
+        <img src="assets/img/theapp_herename.png" alt="theapp_here" class="credits-name-img">
       </div>
       <div class="credits-entry">
-        <img src="leadprogramming.png" alt="LEAD PROGRAMMING" class="credits-title-img">
-        <img src="theapp_herename.png" alt="theapp_here" class="credits-name-img">
+        <img src="assets/img/leadprogramming.png" alt="LEAD PROGRAMMING" class="credits-title-img">
+        <img src="assets/img/theapp_herename.png" alt="theapp_here" class="credits-name-img">
       </div>
       <div class="credits-entry">
-        <img src="phyicsandaero.png" alt="FLIGHT PHYSICS & AERODYNAMICS" class="credits-title-img">
-        <img src="theapp_herename.png" alt="theapp_here" class="credits-name-img">
+        <img src="assets/img/phyicsandaero.png" alt="FLIGHT PHYSICS & AERODYNAMICS" class="credits-title-img">
+        <img src="assets/img/theapp_herename.png" alt="theapp_here" class="credits-name-img">
       </div>
       <div class="credits-entry">
-        <img src="uiuxdesgin.png" alt="UI / UX DESIGN" class="credits-title-img">
-        <img src="theapp_herename.png" alt="theapp_here" class="credits-name-img">
+        <img src="assets/img/uiuxdesgin.png" alt="UI / UX DESIGN" class="credits-title-img">
+        <img src="assets/img/theapp_herename.png" alt="theapp_here" class="credits-name-img">
       </div>
       <div class="credits-entry">
-        <img src="glidercanopyanddrone.png" alt="GLIDER CANOPY & DRONE SKINS" class="credits-title-img">
-        <img src="theapp_herename.png" alt="theapp_here" class="credits-name-img">
+        <img src="assets/img/glidercanopyanddrone.png" alt="GLIDER CANOPY & DRONE SKINS" class="credits-title-img">
+        <img src="assets/img/theapp_herename.png" alt="theapp_here" class="credits-name-img">
       </div>
       <div class="credits-entry">
-        <img src="flightharnesanimation.png" alt="FLIGHT & HARNESS ANIMATION" class="credits-title-img">
-        <img src="theapp_herename.png" alt="theapp_here" class="credits-name-img">
+        <img src="assets/img/flightharnesanimation.png" alt="FLIGHT & HARNESS ANIMATION" class="credits-title-img">
+        <img src="assets/img/theapp_herename.png" alt="theapp_here" class="credits-name-img">
       </div>
       <div class="credits-entry">
-        <img src="aphleionsaveencoder.png" alt="APHELION 8-STEP SAVE ENCODER" class="credits-title-img">
-        <img src="theapp_herename.png" alt="theapp_here" class="credits-name-img">
+        <img src="assets/img/aphleionsaveencoder.png" alt="APHELION 8-STEP SAVE ENCODER" class="credits-title-img">
+        <img src="assets/img/theapp_herename.png" alt="theapp_here" class="credits-name-img">
       </div>
       <div class="credits-entry">
-        <img src="defaultOST.png" alt="DEFAULT SOUNDTRACK (OST)" class="credits-title-img">
-        <img src="theapp_herename.png" alt="theapp_here" class="credits-name-img">
+        <img src="assets/img/defaultOST.png" alt="DEFAULT SOUNDTRACK (OST)" class="credits-title-img">
+        <img src="assets/img/theapp_herename.png" alt="theapp_here" class="credits-name-img">
       </div>
 
       <div class="credits-divider"></div>
 
       <!-- ARTIST -->
       <div class="credits-entry">
-        <img src="artand16bitvis.png" alt="ART & 16-BIT VISUAL DIRECTION" class="credits-title-img">
-        <img src="konekofirename.gif" alt="konekofire" class="credits-name-img credits-name-gif">
+        <img src="assets/img/artand16bitvis.png" alt="ART & 16-BIT VISUAL DIRECTION" class="credits-title-img">
+        <img src="assets/img/konekofirename.gif" alt="konekofire" class="credits-name-img credits-name-gif">
       </div>
       <div class="credits-entry">
-        <img src="2dsprites.png" alt="2D PIXEL SPRITES & ASSETS" class="credits-title-img">
-        <img src="konekofirename2.png" alt="konekofire" class="credits-name-img">
+        <img src="assets/img/2dsprites.png" alt="2D PIXEL SPRITES & ASSETS" class="credits-title-img">
+        <img src="assets/img/konekofirename2.png" alt="konekofire" class="credits-name-img">
       </div>
       <div class="credits-entry">
-        <img src="glider64disc2.png" alt="GLIDER 64 SOUNDTRACK (DISC 2)" class="credits-title-img">
-        <img src="konekofirename2.png" alt="konekofire" class="credits-name-img">
+        <img src="assets/img/glider64disc2.png" alt="GLIDER 64 SOUNDTRACK (DISC 2)" class="credits-title-img">
+        <img src="assets/img/konekofirename2.png" alt="konekofire" class="credits-name-img">
       </div>
       <div class="credits-entry">
-        <img src="seniorflightsaftey.png" alt="SENIOR FLIGHT SAFETY INSPECTOR" class="credits-title-img">
-        <img src="konekofirename2.png" alt="konekofire" class="credits-name-img">
+        <img src="assets/img/seniorflightsaftey.png" alt="SENIOR FLIGHT SAFETY INSPECTOR" class="credits-title-img">
+        <img src="assets/img/konekofirename2.png" alt="konekofire" class="credits-name-img">
       </div>
 
       <div class="credits-divider"></div>
 
       <!-- PLAYTESTER -->
       <div class="credits-entry">
-        <img src="LeadQA.png" alt="LEAD QA & TERRAIN IMPACT SPECIALIST" class="credits-title-img">
-        <img src="doge_notdetectedname.png" alt="doge_notdetected" class="credits-name-img">
+        <img src="assets/img/LeadQA.png" alt="LEAD QA & TERRAIN IMPACT SPECIALIST" class="credits-title-img">
+        <img src="assets/img/doge_notdetectedname.png" alt="doge_notdetected" class="credits-name-img">
       </div>
       <div class="credits-entry">
-        <img src="juniorplay.png" alt="JUNIOR PLAYTESTERS" class="credits-title-img">
-        <img src="rip_n00bname.png" alt="rip_n00b" class="credits-name-img" style="margin-bottom: 10px;">
-        <img src="foxbutbettername.png" alt="foxbutbetter" class="credits-name-img">
+        <img src="assets/img/juniorplay.png" alt="JUNIOR PLAYTESTERS" class="credits-title-img">
+        <img src="assets/img/rip_n00bname.png" alt="rip_n00b" class="credits-name-img" style="margin-bottom: 10px;">
+        <img src="assets/img/foxbutbettername.png" alt="foxbutbetter" class="credits-name-img">
       </div>
 
       <div class="credits-divider"></div>
@@ -1371,7 +1404,7 @@
       <!-- SPECIAL THANKS -->
       <div class="credits-entry credits-thanks-wrap">
         <div style="font-size: 16px;">SPECIAL THANKS TO:</div>
-        <img src="specialthankseveryone.png" alt="SPECIAL THANKS" class="credits-thanks-img">
+        <img src="assets/img/specialthankseveryone.png" alt="SPECIAL THANKS" class="credits-thanks-img">
       </div>
 
       <div class="credits-halloween-final" id="credits-halloween-final">HAPPY HALLOWEEN!</div>
@@ -1380,12 +1413,12 @@
 </div>
 
 <div id="greatest-glider-splash">
-  <img id="greatest-glider-img" src="gratestgliderunlockimage.png" alt="THE GREATEST GLIDER TO EVER LIVE">
+  <img id="greatest-glider-img" src="assets/img/gratestgliderunlockimage.png" alt="THE GREATEST GLIDER TO EVER LIVE">
   <div id="greatest-glider-prompt">PRESS ANY KEY OR CLICK TO CONTINUE</div>
 </div>
 
 <div id="aphelion-apex-cinematic">
-  <img id="aphelion-apex-cinematic-img" src="aphelionapex.png" alt="APHELION APEX">
+  <img id="aphelion-apex-cinematic-img" src="assets/img/aphelionapex.png" alt="APHELION APEX">
 </div>
 
 <div id="mp-drone-picker-modal" style="position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(5px); z-index: 630; display: none; align-items: center; justify-content: center;">
@@ -1435,6 +1468,7 @@
 </div>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="js/core.js"></script>
+<script src="js/staff-ghosts.js"></script>
 <script src="js/game.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/tutorial.js"></script>

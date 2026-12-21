@@ -18,7 +18,7 @@
     margin: 0;
     padding: 0;
     user-select: none;
-    cursor: url('glidercurser.png'), auto;
+    cursor: url('assets/img/glidercurser.png'), auto;
   }
 
   body, html {
@@ -28,7 +28,7 @@
     background: #000;
     font-family: var(--font-stack);
     color: var(--mono);
-    cursor: url('glidercurser.png'), auto;
+    cursor: url('assets/img/glidercurser.png'), auto;
     touch-action: none;
     overscroll-behavior: none;
     -webkit-user-select: none;
@@ -50,12 +50,12 @@ button,
   .keybind-btn,
   [role="button"],
   a {
-    cursor: url('glidercurser_select.png'), pointer !important;
+    cursor: url('assets/img/glidercurser_select.png'), pointer !important;
   }
 
   #shop-cellar-door-wrap,
   #shop-cellar-door-wrap * {
-    cursor: url('Keycurser.png'), url('glidercurser_select.png'), pointer !important;
+    cursor: url('assets/img/Keycurser.png'), url('assets/img/glidercurser_select.png'), pointer !important;
   }
 
   .credits-halloween-final {
@@ -112,7 +112,7 @@ button,
   }
 
   .hud-stats.halloween-theme {
-    background: url('halloweenbar.png') no-repeat center center / 100% 100% !important;
+    background: url('assets/img/halloweenbar.png') no-repeat center center / 100% 100% !important;
     border: none !important;
     width: 680px;
     max-width: 95vw;
@@ -133,7 +133,7 @@ button,
   }
 
   #minimap-container.halloween-theme {
-    background: url('halloweenminimap.png') no-repeat center center / 100% 100% !important;
+    background: url('assets/img/halloweenminimap.png') no-repeat center center / 100% 100% !important;
     border: none !important;
     padding: 34px 14px 28px 14px !important;
     box-shadow: none !important;
@@ -146,7 +146,7 @@ button,
   }
 
   .hud-stats.theme-2 {
-    background: url('bottomhud.png') no-repeat center center / 100% 100% !important;
+    background: url('assets/img/bottomhud.png') no-repeat center center / 100% 100% !important;
     border: none !important;
     width: 840px;
     max-width: 96vw;
@@ -167,7 +167,7 @@ button,
   }
 
   #minimap-container.theme-2 {
-    background: url('theme2minimap.png') no-repeat center center / 100% 100% !important;
+    background: url('assets/img/theme2minimap.png') no-repeat center center / 100% 100% !important;
     border: none !important;
     padding: 40px 33px 44px 33px !important;
     box-shadow: none !important;
@@ -182,7 +182,7 @@ button,
   }
 
   #weather-badge.theme-2 {
-    background: url('topleftstats.png') no-repeat center center / 100% 100% !important;
+    background: url('assets/img/topleftstats.png') no-repeat center center / 100% 100% !important;
     border: none !important;
     padding: 36px 32px 14px 44px !important;
     min-width: 290px;
@@ -265,7 +265,7 @@ button,
   .invert-btn:hover,
   [role="button"]:hover,
   a:hover {
-    cursor: url('glidercurser_select.png'), pointer !important;
+    cursor: url('assets/img/glidercurser_select.png'), pointer !important;
   }
 
   #webgl-canvas {
@@ -505,7 +505,7 @@ button,
     background: var(--mono-20);
     border-radius: 2px;
     outline: none;
-    cursor: url('glidercurser_select.png'), pointer !important;
+    cursor: url('assets/img/glidercurser_select.png'), pointer !important;
   }
   .volume-slider::-webkit-slider-thumb {
     -webkit-appearance: none;
@@ -515,7 +515,7 @@ button,
     background: var(--cyan);
     box-shadow: 0 0 8px var(--cyan);
     border-radius: 2px;
-    cursor: url('glidercurser_select.png'), pointer !important;
+    cursor: url('assets/img/glidercurser_select.png'), pointer !important;
   }
   .volume-slider::-moz-range-thumb {
     width: 14px;
@@ -524,7 +524,7 @@ button,
     box-shadow: 0 0 8px var(--cyan);
     border-radius: 2px;
     border: none;
-    cursor: url('glidercurser_select.png'), pointer !important;
+    cursor: url('assets/img/glidercurser_select.png'), pointer !important;
   }
   .hud-stats {
     position: absolute;
@@ -628,7 +628,7 @@ button,
     display: flex;
     align-items: center;
     justify-content: center;
-    cursor: url('glidercurser_select.png'), pointer !important;
+    cursor: url('assets/img/glidercurser_select.png'), pointer !important;
     pointer-events: auto;
     z-index: 25;
     transition: all 0.15s ease;
@@ -936,7 +936,7 @@ button,
     flex-direction: column;
     align-items: center;
     user-select: none;
-    cursor: url('glidercurser_select.png'), pointer !important;
+    cursor: url('assets/img/glidercurser_select.png'), pointer !important;
     transition: filter 0.2s ease, transform 0.2s ease;
   }
 
@@ -1069,7 +1069,7 @@ button,
     background: var(--mono-bg);
     border: 1px solid var(--mono-20);
     border-radius: 2px;
-    cursor: url('glidercurser_select.png'), pointer !important;
+    cursor: url('assets/img/glidercurser_select.png'), pointer !important;
     transition: all 0.15s ease;
   }
   #btn-settings-toggle:hover {
@@ -1254,7 +1254,7 @@ button,
     border-radius: 2px;
     filter: drop-shadow(0 0 6px rgba(0, 240, 255, 0.3));
     transition: transform 0.15s ease;
-    cursor: url('glidercurser_select.png'), pointer !important;
+    cursor: url('assets/img/glidercurser_select.png'), pointer !important;
   }
 
   .shop-tv-gif:hover {
@@ -1604,27 +1604,7 @@ button,
   }
 
   #rotate-device-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: #000000;
-    color: #ffffff;
-    font-family: Arial, sans-serif;
-    font-size: 20px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    align-items: center;
-    justify-content: center;
-    z-index: 999999;
-    text-align: center;
-    user-select: none;
-    pointer-events: all;
-  }
-
-  @media (orientation: portrait) and ((pointer: coarse) or (max-width: 1024px)) {
-    #rotate-device-overlay {
-      display: flex !important;
-    }
+    display: none !important;
   }
 
  .mobile-ctrl-btn {
@@ -1699,6 +1679,30 @@ body:not(.dpad-mode) #mobile-btn-brake.rect-mode {
     height: 48px;
     padding: 0;
     border-radius: 50% !important;
+}
+
+#mobile-btn-cam {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: 50% !important;
+}
+
+#mobile-btn-cam::before {
+    content: attr(data-label);
+    color: #ffffff;
+    font-family: var(--font-stack);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    pointer-events: none;
+    user-select: none;
+}
+
+#mobile-btn-cam.cam-active {
+    border-color: var(--cyan) !important;
+    background: rgba(0, 240, 255, 0.25) !important;
+    box-shadow: 0 0 18px rgba(0, 240, 255, 0.6) !important;
 }
 
 body:not(.dpad-mode) #mobile-btn-yaw-l::before,
@@ -2982,7 +2986,7 @@ body.dpad-mode #mobile-btn-roll.active img {
     font-weight: 800;
     letter-spacing: 2px;
     text-transform: uppercase;
-    cursor: url('glidercurser_select.png'), pointer !important;
+    cursor: url('assets/img/glidercurser_select.png'), pointer !important;
     transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease !important;
   }
 
@@ -3204,7 +3208,7 @@ body.dpad-mode #mobile-btn-roll.active img {
   }
 
 @media (min-width: 951px) and (pointer: fine) {
-    #screen-start-mobile, #screen-select-mobile, #screen-dispatch, #screen-shop, #screen-gp-preview, #mobile-controls-wrap, .mobile-ctrl-btn, #mobile-joystick, #settings-joystick-box, #pause-joystick-box {
+    #screen-start-mobile, #screen-select-mobile, #screen-dispatch, #screen-shop, #screen-gp-preview, #mobile-controls-wrap, .mobile-ctrl-btn, #mobile-joystick, #settings-joystick-box, #pause-joystick-box, .mobile-only-setting {
       display: none !important;
     }
 
@@ -3312,7 +3316,7 @@ body.dpad-mode #mobile-btn-roll.active img {
       font-weight: 800;
       letter-spacing: 2px;
       text-transform: uppercase;
-      cursor: url('glidercurser_select.png'), pointer !important;
+      cursor: url('assets/img/glidercurser_select.png'), pointer !important;
       transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease !important;
     }
 
@@ -3476,7 +3480,7 @@ body.dpad-mode #mobile-btn-roll.active img {
 #happy-halloween-banner.visible,
 #merry-christmas-banner.visible {
   pointer-events: auto;
-  cursor: url('glidercurser_select.png'), pointer;
+  cursor: url('assets/img/glidercurser_select.png'), pointer;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
 }
@@ -3588,14 +3592,25 @@ body.in-flight #merry-christmas-decor-wrap {
 }
 .xmas-decor {
   position: absolute;
-  bottom: 6px;
-  font-size: 64px;
+  bottom: 18px;
+  font-size: 56px;
   line-height: 1;
   filter: drop-shadow(0 0 8px rgba(0, 0, 0, 0.85));
-  animation: bannerBubbleBob 2.4s ease-in-out infinite;
+  animation: xmasFloat 2.4s ease-in-out infinite alternate;
 }
-.xmas-decor-left  { left: 14px; }
-.xmas-decor-right { right: 14px; }
+.xmas-decor-left  { left: 318px; }
+.xmas-decor-right { right: 140px; }
+
+@keyframes xmasFloat {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(-6px); }
+}
+
+@media (max-width: 950px), (pointer: coarse) {
+  .xmas-decor {
+    display: none;
+  }
+}
 
 #present-counter {
   display: none;
@@ -3671,6 +3686,26 @@ body.in-flight #merry-christmas-decor-wrap {
   line-height: 1;
   text-shadow: 0 0 6px rgba(255, 200, 0, 0.8);
   pointer-events: none;
+}
+
+.ace-star.violet-star {
+  color: #ca8aff;
+  text-shadow: 0 0 8px rgba(160, 32, 240, 0.95);
+}
+
+.ace-star.cyan-star {
+  color: var(--cyan);
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.95);
+}
+
+.tt-ghost-btn {
+  padding: 6px 12px !important;
+  font-size: 9.5px !important;
+  letter-spacing: 1px !important;
+}
+
+.tt-ghost-btn.active {
+  background: rgba(255, 255, 255, 0.14) !important;
 }
 
 @media (max-width: 950px), (pointer: coarse) {
@@ -4099,7 +4134,7 @@ body.in-flight #merry-christmas-decor-wrap {
   background-size: 100% 100% !important;
   background-position: center !important;
   background-repeat: no-repeat !important;
-  cursor: url('glidercurser_select.png'), pointer !important;
+  cursor: url('assets/img/glidercurser_select.png'), pointer !important;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
   user-select: none;
@@ -4172,7 +4207,7 @@ body.in-flight #profile-card-desktop {
   border-radius: 4px;
   background: rgba(0, 240, 255, 0.08);
   display: inline-block;
-  cursor: url('glidercurser_select.png'), pointer !important;
+  cursor: url('assets/img/glidercurser_select.png'), pointer !important;
   text-align: center;
 }
 @media (max-width: 950px), (pointer: coarse) {
@@ -4221,5 +4256,62 @@ body.in-flight #profile-card-desktop {
 @media (max-width: 950px), (pointer: coarse) {
   .profile-edit-modal-card {
     overflow-y: auto !important;
+  }
+}
+
+@media (orientation: portrait) and ((pointer: coarse) or (max-width: 1024px)) {
+  body {
+    position: fixed;
+    top: 0;
+    left: 100vw;
+    width: 100vh;
+    height: 100vw;
+    transform: rotate(90deg);
+    transform-origin: top left;
+    overflow: hidden;
+  }
+
+  #splash-intro,
+  #settings-overlay,
+  #keybind-modal-overlay,
+  #flappy-minigame-overlay,
+  #save-transfer-overlay,
+  #screen-credits,
+  #greatest-glider-splash,
+  #aphelion-apex-cinematic,
+  .menu-screen.ss-main-menu,
+  .menu-screen.dispatch-split-screen,
+  #screen-multiplayer {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+  }
+
+  .menu-screen {
+    max-height: 90% !important;
+    max-width: 96% !important;
+  }
+
+  #screen-shop,
+  #screen-dispatch:not(.hidden) {
+    width: 96% !important;
+    max-width: 96% !important;
+    max-height: 94% !important;
+  }
+
+  #flappy-modal-card {
+    height: 90% !important;
+    max-height: 90% !important;
+    max-width: 95% !important;
+  }
+
+  #splash-logo {
+    max-width: 70% !important;
+    max-height: 65% !important;
+  }
+
+  .hud-stats {
+    max-width: 60% !important;
   }
 }

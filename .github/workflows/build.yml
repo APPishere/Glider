@@ -37,9 +37,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          tagName: v5.0.0
-          releaseName: "Glider Patch 5.0.0"
-          releaseBody: "And its done! Patch 5"
+          tagName: v5.1.0
+          releaseName: "Glider Patch 5.1.0"
+          releaseBody: "better mobile and staff ghosts"
           releaseDraft: false
           prerelease: false
           args: ${{ matrix.args }}

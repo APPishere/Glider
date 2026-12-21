@@ -1052,7 +1052,7 @@ const GRAND_PRIX_CUPS = [
   {
     id: 'sunrise',
     name: 'Sunrise Cup',
-    image: 'sunrisecup.png',
+    image: 'assets/img/sunrisecup.png',
     tier: 'Select Start Championship to begin!',
     vibe: 'Rookie / Cruising',
     races: [
@@ -1064,7 +1064,7 @@ const GRAND_PRIX_CUPS = [
   {
     id: 'ember',
     name: 'Ember Cup',
-    image: 'embercup.png',
+    image: 'assets/img/embercup.png',
     tier: 'Select Start Championship to begin!',
     vibe: 'Rookie / Alien',
     races: [
@@ -1076,7 +1076,7 @@ const GRAND_PRIX_CUPS = [
   {
     id: 'gale',
     name: 'Gale Cup',
-    image: 'galecup.png',
+    image: 'assets/img/galecup.png',
     tier: 'Select Start Championship to begin!',
     vibe: 'Pro / Sinks',
     races: [
@@ -1088,7 +1088,7 @@ const GRAND_PRIX_CUPS = [
   {
     id: 'aether',
     name: 'Aether Cup',
-    image: 'aethercup.png',
+    image: 'assets/img/aethercup.png',
     tier: 'Select Start Championship to begin!',
     vibe: 'Pro / Endurance',
     races: [
@@ -1100,7 +1100,7 @@ const GRAND_PRIX_CUPS = [
   {
     id: 'odyssey',
     name: 'Odyssey Cup',
-    image: 'odysseycup.png',
+    image: 'assets/img/odysseycup.png',
     tier: 'Select Start Championship to begin!',
     vibe: 'Master / Marathon',
     races: [
@@ -1112,7 +1112,7 @@ const GRAND_PRIX_CUPS = [
   {
     id: 'aphelion',
     name: 'Aphelion Cup',
-    image: 'aphelioncup.png',
+    image: 'assets/img/aphelioncup.png',
     tier: 'Select Start Championship to begin!',
     vibe: 'Aphelion / Finale',
     races: [
@@ -2515,6 +2515,28 @@ if (isKrampusBossDuel) {
     localStorage.setItem(`ghost_dist_${ghId}`, (ghDist + player.runDistance).toFixed(0));
   }
 
+    if (gameMode === 'timetrial' && typeof getStaffGhostForTrack === 'function') {
+      const stGhost = getStaffGhostForTrack(selectedCourseId, selectedSubtrack);
+      if (stGhost && raceElapsedTime <= stGhost.time) {
+        const stKey = `staff_beat_${selectedCourseId}_${selectedSubtrack}`;
+        const hadStaffBeat = localStorage.getItem(stKey) === 'true';
+        localStorage.setItem(stKey, 'true');
+        if (!hadStaffBeat && typeof getExpertGhostForTrack === 'function' && getExpertGhostForTrack(selectedCourseId, selectedSubtrack)) {
+          showAchievementNotifications([{ name: 'Expert Ghost Unlocked!', sub: 'Check Time Trial options on this track!' }]);
+        }
+      }
+    }
+
+    if (gameMode === 'timetrial' && typeof selectedTtGhostType !== 'undefined' && selectedTtGhostType === 'expert' && typeof getExpertGhostForTrack === 'function') {
+      const exGhost = getExpertGhostForTrack(selectedCourseId, selectedSubtrack);
+      if (exGhost && raceElapsedTime <= exGhost.time) {
+        localStorage.setItem(`expert_beat_${selectedCourseId}_${selectedSubtrack}`, 'true');
+      }
+    }
+
+    updatePBTags();
+    refreshCourseCards();
+
     if (gameMode === 'timetrial' && player._hit165Clean) {
       const hadIt = localStorage.getItem('glider_unlock_speedofsound_drone') === 'true';
       localStorage.setItem('glider_unlock_speedofsound_drone', 'true');
@@ -2678,12 +2700,12 @@ const flappyAssets = {
   chimneyTop: new Image(),
   present: new Image()
 };
-flappyAssets.bg.src = 'gliderbirdbackground.png';
-flappyAssets.glider.src = 'FlappyGlider.png';
-flappyAssets.chimneyClosed.src = 'chimneytopclosed.png';
-flappyAssets.brick.src = 'brickwallforflappyglider.png';
-flappyAssets.chimneyTop.src = 'chimneytop.png';
-flappyAssets.present.src = 'present.png';
+flappyAssets.bg.src = 'assets/img/gliderbirdbackground.png';
+flappyAssets.glider.src = 'assets/img/FlappyGlider.png';
+flappyAssets.chimneyClosed.src = 'assets/img/chimneytopclosed.png';
+flappyAssets.brick.src = 'assets/img/brickwallforflappyglider.png';
+flappyAssets.chimneyTop.src = 'assets/img/chimneytop.png';
+flappyAssets.present.src = 'assets/img/present.png';
 
 function startKrampusBossRace(skipCinematic = false) {
   audio.init();
@@ -3680,6 +3702,19 @@ document.getElementById('btn-dispatch-back').addEventListener('click', () => {
     startGrandPrixCup();
   });
 
+  document.querySelectorAll('.cam-btn-toggle-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      audio.init();
+      showMobileCamBtn = btn.getAttribute('data-cam-btn') === 'on';
+      try {
+        localStorage.setItem('glider_show_mobile_cam_btn', showMobileCamBtn ? 'true' : 'false');
+      } catch (e) {}
+      updateCamBtnToggleUI();
+      if (typeof updateJoystickVisibility === 'function') updateJoystickVisibility();
+    });
+  });
+  updateCamBtnToggleUI();
+
   document.querySelectorAll('.mode-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
@@ -3690,6 +3725,7 @@ document.getElementById('btn-dispatch-back').addEventListener('click', () => {
       } catch (e) {}
       const diffBox = document.getElementById('ai-diff-box');
       if (diffBox) diffBox.style.display = gameMode === 'timetrial' ? 'none' : 'flex';
+      if (typeof refreshTtGhostOptions === 'function') refreshTtGhostOptions();
       document.getElementById('mode-desc').innerText = gameMode === 'timetrial'
         ? 'Time Trials'
         : 'Race Against AI';
@@ -3703,6 +3739,7 @@ document.getElementById('btn-dispatch-back').addEventListener('click', () => {
         o.classList.toggle('active', o.getAttribute('data-sub') === selectedSubtrack);
       });
       updateMedalDisplay();
+      if (typeof refreshTtGhostOptions === 'function') refreshTtGhostOptions();
     });
   });
 
@@ -3968,6 +4005,9 @@ function refreshDispatchModal() {
   if (diffBox) {
     diffBox.style.display = (gameMode === 'timetrial') ? 'none' : 'flex';
   }
+  if (typeof refreshTtGhostOptions === 'function') {
+    refreshTtGhostOptions();
+  }
 
   document.querySelectorAll('#ai-diff-box .diff-btn').forEach(b => {
     b.classList.toggle('active', b.getAttribute('data-diff') === selectedDifficulty);
@@ -3989,24 +4029,9 @@ function updatePBTags() {
     if (el) el.innerText = pb ? `BEST: ${formatTime(parseFloat(pb))}` : 'BEST: --:--.-';
 
     const subtrackEl = document.querySelector(`#subtrack-list .subtrack-opt[data-sub="${sub}"]`);
-    if (subtrackEl) {
-      const course = COURSES[selectedCourseId];
-      const st = course?.subtracks?.[sub];
-      const pbNum = parseFloat(pb);
-      const hasAce = st && !isNaN(pbNum) && pbNum <= st.medals.ace;
-
-      let star = subtrackEl.querySelector('.ace-star');
-      
-      if (hasAce && !star) {
-        star = document.createElement('span');
-        star.className = 'ace-star';
-        star.textContent = '★';
-        star.title = 'Ace medal earned';
-        subtrackEl.style.position = 'relative'; 
-        subtrackEl.appendChild(star);
-      } else if (!hasAce && star) {
-        star.remove();
-      }
+    if (subtrackEl && typeof getSubtrackStarTier === 'function') {
+      const tier = getSubtrackStarTier(selectedCourseId, sub);
+      applyStarTierToElement(subtrackEl, tier, false);
     }
   });
 }
@@ -4312,7 +4337,7 @@ function updateProfileCardVisibility() {
     return;
   }
 
-  const isMobile = (typeof isMobileDevice === 'function' && isMobileDevice()) || window.innerWidth <= 950;
+  const isMobile = (typeof isMobileDevice === 'function' && isMobileDevice()) || getViewportWidth() <= 950;
   if (isMobile) {
     card.style.display = 'none';
     return;
@@ -4496,6 +4521,9 @@ function refreshDashboardSingle() {
   if (diffBox) {
     diffBox.style.display = (gameMode === 'timetrial') ? 'none' : 'flex';
   }
+  if (typeof refreshTtGhostOptions === 'function') {
+    refreshTtGhostOptions();
+  }
 
   document.querySelectorAll('#dash-ai-diff-box .diff-btn').forEach(b => {
     b.classList.toggle('active', b.getAttribute('data-diff') === selectedDifficulty);
@@ -4521,21 +4549,9 @@ function refreshDashboardSingle() {
     if (el) el.innerText = pb ? `BEST: ${formatTime(parseFloat(pb))}` : 'BEST: --:--.-';
 
     const subtrackEl = document.querySelector(`#dash-subtrack-list .subtrack-opt[data-sub="${sub}"]`);
-    if (subtrackEl) {
-      const st = course?.subtracks?.[sub];
-      const pbNum = parseFloat(pb);
-      const hasAce = st && !isNaN(pbNum) && pbNum <= st.medals.ace;
-      let star = subtrackEl.querySelector('.ace-star');
-      if (hasAce && !star) {
-        star = document.createElement('span');
-        star.className = 'ace-star';
-        star.textContent = '★';
-        star.title = 'Ace medal earned';
-        subtrackEl.style.position = 'relative';
-        subtrackEl.appendChild(star);
-      } else if (!hasAce && star) {
-        star.remove();
-      }
+    if (subtrackEl && typeof getSubtrackStarTier === 'function') {
+      const tier = getSubtrackStarTier(selectedCourseId, sub);
+      applyStarTierToElement(subtrackEl, tier, false);
     }
   });
 }
@@ -4755,7 +4771,7 @@ function getRandomStartMessage() {
 }
 
 function showScreen(screenId) {
-  const isMobile = isMobileDevice() || window.innerWidth <= 950;
+  const isMobile = isMobileDevice() || getViewportWidth() <= 950;
   if (screenId === 'screen-start' || screenId === 'screen-start-mobile') {
     screenId = isMobile ? 'screen-start-mobile' : 'screen-start';
   }
@@ -4959,28 +4975,9 @@ function refreshCourseCards() {
   document.querySelectorAll('#single-track-list .track-opt[data-course], #single-track-list-dt .track-opt[data-course], #screen-select-mobile .track-opt[data-course]').forEach(card => {
     const courseId = card.getAttribute('data-course');
     card.classList.toggle('active', courseId === selectedCourseId);
-
-    const course = COURSES[courseId];
-    if (!course) return;
-
-    const subtrackKeys = Object.keys(course.subtracks);
-    const hasAllAces = subtrackKeys.every(sub => {
-      const pb = parseFloat(localStorage.getItem(`pb_${courseId}_${sub}`));
-      const st = course.subtracks[sub];
-      return st && !isNaN(pb) && pb <= st.medals.ace;
-    });
-
-    let star = card.querySelector('.ace-star');
-    
-    if (hasAllAces && !star) {
-      star = document.createElement('span');
-      star.className = 'ace-star';
-      star.textContent = '★';
-      star.title = 'All Aces Earned!';
-      card.appendChild(star);
-    } 
-    else if (!hasAllAces && star) {
-      star.remove();
+    if (typeof getCourseStarTier === 'function') {
+      const tier = getCourseStarTier(courseId);
+      applyStarTierToElement(card, tier, true);
     }
   });
 }
@@ -5094,7 +5091,7 @@ function formatTime(s) {
   return `${m.toString().padStart(2, '0')}:${sec.toString().padStart(2, '0')}.${ms}`;
 }
 
-const creditsAudio = new Audio('creditsgliderscreen.mp3');
+const creditsAudio = new Audio('assets/audio/creditsgliderscreen.mp3');
 creditsAudio.preload = 'none';
 
 const CREDITS_TRACK_SEQUENCE = [
@@ -5207,7 +5204,7 @@ function startCredits(options = {}) {
   }
 
   if (scrollContent) {
-    scrollContent.style.transform = `translateY(${window.innerHeight * 0.40}px)`;
+    scrollContent.style.transform = `translateY(${getViewportHeight() * 0.40}px)`;
   }
 
   creditsAudio.currentTime = 0;
@@ -5312,8 +5309,9 @@ function updateCredits(dt) {
 
   const scrollContent = document.getElementById('credits-scroll-content');
   if (scrollContent) {
-    const startY = window.innerHeight * 0.40;
-    const totalScrollHeight = scrollContent.scrollHeight + window.innerHeight + 120;
+    const vh = getViewportHeight();
+    const startY = vh * 0.40;
+    const totalScrollHeight = scrollContent.scrollHeight + vh + 120;
     const currentY = startY - (progress * totalScrollHeight);
     scrollContent.style.transform = `translateY(${currentY}px)`;
   }
@@ -5371,7 +5369,7 @@ function finishCreditsSequence() {
 }
 
 const aphelionApexPreload = new Image();
-aphelionApexPreload.src = 'aphelionapex.png';
+aphelionApexPreload.src = 'assets/img/aphelionapex.png';
 
 function triggerAphelionApexCinematic(onFinish) {
   const overlay = document.getElementById('aphelion-apex-cinematic');
@@ -5572,6 +5570,9 @@ function animate() {
   updateTryHardTexture();
   updateMatrixTexture();
   updateT9Glow();
+  if (typeof updateWaterRippleDroneTexture === 'function') {
+    updateWaterRippleDroneTexture(dt);
+  }
   updateRestartHold(dt);
 
   if (devFadeInTimer > 0) {
@@ -5692,7 +5693,7 @@ function buildSplashGhostMesh() {
     camera.remove(splashGhostGroup);
     splashGhostGroup = null;
   }
-  if (!camera || isMobileDevice() || window.innerWidth <= 950) return;
+  if (!camera || isMobileDevice() || getViewportWidth() <= 950) return;
 
   splashGhostGroup = new THREE.Group();
   const ghostSkinId = getEquippedGhostSkinId();
@@ -5771,9 +5772,9 @@ function initSplashIntro() {
 
   const savedDisc = localStorage.getItem('glider_soundtrack_disc') || 'default';
   if (savedDisc === 'g64') {
-    bgStartup.src = 'intro64.mp3';
+    bgStartup.src = 'assets/audio/intro64.mp3';
   } else {
-    bgStartup.src = 'startup.mp3';
+    bgStartup.src = 'assets/audio/startup.mp3';
   }
 
   bgStartup.play().catch(() => {
